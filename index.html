@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sürtünme Parkı • 5. Sınıf Fen Bilimleri (5E)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (oyunsu başlıklar) & Nunito (okunaklı metin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sky-light: #E0F2FE;
+      --sky-main: #38BDF8;
+      --sky-deep: #0EA5E9;
+      --orange-main: #F97316;
+      --yellow-sun: #FACC15;
+      --grass-green: #22C55E;
+      --card-bg: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 45%, #F0FDF4 100%);
+      min-height: 100vh;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Okunaklılık için büyütülmüş yardımcı tipografi ölçeği */
+    .text-xs { font-size: 0.9rem !important; line-height: 1.35 !important; }
+    .text-sm { font-size: 1.05rem !important; line-height: 1.45 !important; }
+    .text-base { font-size: 1.15rem !important; line-height: 1.55 !important; }
+    .text-lg { font-size: 1.28rem !important; line-height: 1.5 !important; }
+    .text-xl { font-size: 1.42rem !important; line-height: 1.4 !important; }
+    .text-2xl { font-size: 1.75rem !important; line-height: 1.3 !important; }
+    .text-3xl { font-size: 2.1rem !important; line-height: 1.25 !important; }
+
+    /* Oyunsu 3D Buton Stilleri */
+    .btn-game {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+    }
+    .btn-game:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.2);
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #FB923C 0%, #F97316 100%);
+      box-shadow: 0 5px 0 #C2410C, 0 8px 16px rgba(249, 115, 22, 0.35);
+      color: white;
+    }
+    .btn-orange:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #C2410C, 0 12px 20px rgba(249, 115, 22, 0.4);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+      box-shadow: 0 5px 0 #0369A1, 0 8px 16px rgba(14, 165, 233, 0.32);
+      color: white;
+    }
+    .btn-blue:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #22C55E 100%);
+      box-shadow: 0 5px 0 #15803D, 0 8px 16px rgba(34, 197, 94, 0.32);
+      color: white;
+    }
+    .btn-green:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
+      box-shadow: 0 5px 0 #CA8A04, 0 8px 16px rgba(250, 204, 21, 0.35);
+      color: #422006;
+    }
+    .btn-yellow:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+
+    /* Kart ve Panel Stilleri */
+    .park-card {
+      background: #FFFFFF;
+      border-radius: 1.5rem;
+      border: 3px solid #E0F2FE;
+      box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Konuşma Balonu */
+    .speech-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid #38BDF8;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.14);
+    }
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 10px 12px 10px 0;
+      border-style: solid;
+      border-color: transparent #38BDF8 transparent transparent;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 7px 9px 7px 0;
+      border-style: solid;
+      border-color: transparent #FFFFFF transparent transparent;
+    }
+
+    /* Kanvas Kapsayıcıları */
+    .canvas-stage {
+      width: 100%;
+      display: block;
+      border-radius: 1.25rem;
+      background: #BAE6FD;
+    }
+
+    /* Özel Range Slider (Mikroskop Yakınlaştırma) */
+    input[type="range"].microscope-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38BDF8 0%, #FACC15 50%, #F97316 100%);
+      outline: none;
+      border: 2px solid #FFFFFF;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    input[type="range"].microscope-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid #0EA5E9;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].microscope-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Animasyonlar */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes badgeGlow {
+      0% { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+      60% { transform: scale(1.2) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .badge-unlocked {
+      animation: badgeGlow 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Rozet Bildirim Toast */
+    #badge-toast {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- ==================== ROZET KAZANILDI BİLDİRİMİ (TOAST) ==================== -->
+  <div id="badge-toast" class="fixed top-20 right-4 z-50 pointer-events-none opacity-0 translate-x-12">
+    <div class="bg-gradient-to-r from-amber-400 to-orange-500 text-white px-5 py-3 rounded-2xl shadow-2xl border-4 border-white flex items-center gap-3">
+      <div id="toast-icon" class="text-3xl bg-white/25 w-12 h-12 rounded-xl flex items-center justify-center">🏆</div>
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-100">Yeni Rozet Kazandın!</div>
+        <div id="toast-title" class="font-display text-lg font-bold leading-tight">Pist Kaşifi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÜST SABİT NAVİGASYON & 5E İLERLEME ÇUBUĞU ==================== -->
+  <header id="main-header" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5">
+      <!-- Üst Satır: Logo, Öğrenci Adı, Rozet Rafı, Ses Butonu -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <button onclick="goToStage(0)" class="flex items-center gap-2 group" title="Ana Ekrana Dön">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
+              🛹
+            </div>
+            <div class="text-left">
+              <div class="font-display text-lg sm:text-xl font-bold text-sky-900 leading-none">Sürtünme Parkı</div>
+              <div class="text-[11px] font-bold text-sky-500">5. Sınıf Fen • 5E</div>
+            </div>
+          </button>
+          <div id="student-name-pill" class="hidden sm:inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-xs font-extrabold border border-sky-200">
+            <span>👋</span>
+            <span id="student-name-text">Bilim İnsanı</span>
+          </div>
+        </div>
+
+        <!-- Rozet Rafı + Ses Kontrolü -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-2xl border-2 border-slate-200" title="Kazandığın Rozetler">
+            <span class="hidden md:inline text-xs font-extrabold text-slate-500 mr-1">Rozetler:</span>
+            <div id="badge-slot-explore" class="w-8 h-8 rounded-xl bg-slate-200/80 text-slate-400 flex items-center justify-center text-base grayscale opacity-50 transition-all" title="Pist Kaşifi Rozeti (Keşfetme)">🔬</div>
+            <div id="badge-slot-explain" class="w-8 h-8 rounded-xl bg-slate-200/80 text-slate-400 flex items-center justify-center text-base grayscale opacity-50 transition-all" title="Bilim Dedektifi Rozeti (Açıklama)">🔍</div>
+            <div id="badge-slot-elaborate" class="w-8 h-8 rounded-xl bg-slate-200/80 text-slate-400 flex items-center justify-center text-base grayscale opacity-50 transition-all" title="Usta Tamirci Rozeti (Derinleştirme)">🛠️</div>
+            <div id="badge-slot-evaluate" class="w-8 h-8 rounded-xl bg-slate-200/80 text-slate-400 flex items-center justify-center text-base grayscale opacity-50 transition-all" title="Pist Şampiyonu Rozeti (Değerlendirme)">🏆</div>
+          </div>
+
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-game w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 border-2 border-sky-300 flex items-center justify-center text-lg" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Alt Satır: 5E Yarış Pisti İlerleme Çubuğu -->
+      <div class="relative pt-1 pb-1">
+        <!-- Pist Çizgisi -->
+        <div class="relative h-3.5 bg-slate-200 rounded-full overflow-hidden border border-slate-300 mx-4 sm:mx-8">
+          <div id="track-progress-fill" class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <!-- Hareketli Mini Lila Tekerlekli Kaykay İkonu (SVG) -->
+        <div id="track-skateboard-icon" class="absolute -top-2.5 transition-all duration-500 pointer-events-none select-none" style="left: calc(4% - 18px);">
+          <svg width="42" height="22" viewBox="0 0 64 32" fill="none">
+            <rect x="6" y="10" width="52" height="7" rx="3.5" fill="#D9A066" stroke="#2C1E1A" stroke-width="2.5"/>
+            <rect x="8" y="9" width="48" height="3.5" rx="1.5" fill="#334155"/>
+            <rect x="16" y="17" width="6" height="4" fill="#94A3B8" stroke="#2C1E1A" stroke-width="1.5"/>
+            <rect x="42" y="17" width="6" height="4" fill="#94A3B8" stroke="#2C1E1A" stroke-width="1.5"/>
+            <circle cx="19" cy="24" r="5.5" fill="#C084FC" stroke="#6B21A8" stroke-width="2"/>
+            <circle cx="19" cy="24" r="2.2" fill="#E9D5FF"/>
+            <circle cx="45" cy="24" r="5.5" fill="#C084FC" stroke="#6B21A8" stroke-width="2"/>
+            <circle cx="45" cy="24" r="2.2" fill="#E9D5FF"/>
+          </svg>
+        </div>
+
+        <!-- 5 Bayrak Butonu -->
+        <div class="grid grid-cols-5 gap-1 mt-2">
+          <button id="nav-stage-1" onclick="tryGoToStage(1)" class="nav-flag flex flex-col items-center p-1 rounded-xl transition">
+            <span class="text-sm sm:text-base">🏁</span>
+            <span class="text-[11px] sm:text-xs font-extrabold leading-tight">1. Giriş</span>
+          </button>
+          <button id="nav-stage-2" onclick="tryGoToStage(2)" class="nav-flag flex flex-col items-center p-1 rounded-xl transition">
+            <span class="text-sm sm:text-base">🔬</span>
+            <span class="text-[11px] sm:text-xs font-extrabold leading-tight">2. Keşfetme</span>
+          </button>
+          <button id="nav-stage-3" onclick="tryGoToStage(3)" class="nav-flag flex flex-col items-center p-1 rounded-xl transition">
+            <span class="text-sm sm:text-base">🔍</span>
+            <span class="text-[11px] sm:text-xs font-extrabold leading-tight">3. Açıklama</span>
+          </button>
+          <button id="nav-stage-4" onclick="tryGoToStage(4)" class="nav-flag flex flex-col items-center p-1 rounded-xl transition">
+            <span class="text-sm sm:text-base">🛠️</span>
+            <span class="text-[11px] sm:text-xs font-extrabold leading-tight">4. Derinleştirme</span>
+          </button>
+          <button id="nav-stage-5" onclick="tryGoToStage(5)" class="nav-flag flex flex-col items-center p-1 rounded-xl transition">
+            <span class="text-sm sm:text-base">🏆</span>
+            <span class="text-[11px] sm:text-xs font-extrabold leading-tight">5. Değerlendirme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ANA İÇERİK ALANI ==================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+
+    <!-- ============================================================
+         0. KARŞILAMA EKRANI (WELCOME SCREEN)
+         ============================================================ -->
+    <section id="stage-0" class="stage-section">
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-sky-300 min-h-[540px] sm:min-h-[580px] flex flex-col justify-between">
+        <!-- Canlı Gündüz Kaykay Parkı Kanvası -->
+        <canvas id="welcome-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <!-- Üst Ses Butonu (Karşılama Ekranı için) -->
+        <div class="relative z-10 flex justify-between items-center p-4 sm:p-6">
+          <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-md border-2 border-sky-200">
+            <span class="text-lg">⚡</span>
+            <span class="text-xs sm:text-sm font-extrabold text-sky-800">5. Sınıf Fen Bilimleri • 5E Keşif Yolculuğu</span>
+          </div>
+          <button id="welcome-sound-btn" onclick="toggleSound()" class="btn-game w-11 h-11 rounded-2xl bg-white/90 hover:bg-white text-sky-700 border-2 border-sky-200 shadow-md flex items-center justify-center text-xl" title="Sesi Aç / Kapat">
+            🔊
+          </button>
+        </div>
+
+        <!-- Orta Başlık & Giriş Kartı -->
+        <div class="relative z-10 flex flex-col items-center text-center px-4 pb-8 pt-2">
+          <div class="bg-white/92 backdrop-blur-md rounded-3xl p-6 sm:p-8 max-w-lg w-full border-4 border-amber-300 shadow-2xl animate-pop">
+            <div class="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3 border border-orange-200">
+              <span>🛹</span> Rehberin Burak Seni Bekliyor!
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold text-sky-900 tracking-tight mb-2">
+              Sürtünme <span class="text-orange-500">Parkı</span>
+            </h1>
+            <p class="text-slate-600 font-bold text-sm sm:text-base mb-5">
+              Farklı pistlerde kay, mikroskopla keşfet, rozetleri topla!
+            </p>
+
+            <!-- İsteğe Bağlı Ad Girişi -->
+            <div class="mb-5">
+              <input
+                id="student-name-input"
+                type="text"
+                maxlength="20"
+                placeholder="Adın ne? (İsteğe bağlı)"
+                class="w-full px-4 py-3 rounded-2xl border-3 border-sky-200 focus:border-orange-400 focus:outline-none text-center font-extrabold text-sky-900 bg-sky-50/70 placeholder:text-sky-400 text-base transition"
+              />
+            </div>
+
+            <button onclick="startJourney()" class="btn-game btn-orange w-full py-4 rounded-2xl font-display text-2xl font-bold tracking-wide flex items-center justify-center gap-2">
+              <span>Piste Çık!</span>
+              <span class="text-3xl">🛹</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         1. GİRİŞ (ENGAGE) — "Buzda Uçtu, Çimde Durdu!"
+         ============================================================ -->
+    <section id="stage-1" class="stage-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-sky-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1">1. Aşama • Giriş (Engage)</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-950">Buzda Uçtu, Çimde Durdu! 🧊🌿</h2>
+        </div>
+        <button onclick="replayEngageAnim()" class="btn-game btn-blue px-4 py-2.5 rounded-2xl font-extrabold text-sm flex items-center gap-2">
+          <span>Tekrar İzle</span> <span>🔄</span>
+        </button>
+      </div>
+
+      <!-- Animasyon Sahnesi -->
+      <div class="park-card p-3 sm:p-4">
+        <div class="relative rounded-2xl overflow-hidden border-2 border-sky-200">
+          <canvas id="engage-canvas" class="canvas-stage" style="height: 270px;"></canvas>
+        </div>
+      </div>
+
+      <!-- Burak'ın Merak Sorusu -->
+      <div class="flex items-center gap-3 sm:gap-4 max-w-3xl mx-auto">
+        <div id="engage-burak-avatar" class="shrink-0"></div>
+        <div class="speech-bubble p-4 sm:p-5 flex-1">
+          <p id="engage-speech-text" class="font-display text-lg sm:text-xl font-bold text-sky-950">
+            "Aynı güçle ittim ama çimde hemen durdum! Sence neden?"
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Görsel Tahmin Kartı (5E Kuralı: Doğru/Yanlış Yok!) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button onclick="selectEngagePrediction('A', this)" class="engage-card park-card p-5 text-left hover:border-orange-400 hover:-translate-y-1 transition-all cursor-pointer flex flex-col items-center text-center gap-3">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center text-4xl">🌿</div>
+          <span class="inline-block bg-sky-100 text-sky-700 text-xs font-extrabold px-3 py-0.5 rounded-full">Tahmin A</span>
+          <p class="font-extrabold text-slate-800 text-base leading-snug">Çim yüzeyi pürüzlü olduğu için kaykayı tutuyor.</p>
+        </button>
+
+        <button onclick="selectEngagePrediction('B', this)" class="engage-card park-card p-5 text-left hover:border-orange-400 hover:-translate-y-1 transition-all cursor-pointer flex flex-col items-center text-center gap-3">
+          <div class="w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-4xl">🛞</div>
+          <span class="inline-block bg-sky-100 text-sky-700 text-xs font-extrabold px-3 py-0.5 rounded-full">Tahmin B</span>
+          <p class="font-extrabold text-slate-800 text-base leading-snug">Kaykayın tekerlekleri çimde birden küçüldü.</p>
+        </button>
+
+        <button onclick="selectEngagePrediction('C', this)" class="engage-card park-card p-5 text-left hover:border-orange-400 hover:-translate-y-1 transition-all cursor-pointer flex flex-col items-center text-center gap-3">
+          <div class="w-16 h-16 rounded-2xl bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-4xl">🧱</div>
+          <span class="inline-block bg-sky-100 text-sky-700 text-xs font-extrabold px-3 py-0.5 rounded-full">Tahmin C</span>
+          <p class="font-extrabold text-slate-800 text-base leading-snug">Çimlerin üstünde görünmez bir duvar var.</p>
+        </button>
+      </div>
+
+      <!-- Sonraki Aşama Butonu -->
+      <div id="engage-next-wrap" class="hidden flex justify-center pt-2 animate-pop">
+        <button onclick="goToStage(2)" class="btn-game btn-orange px-8 py-4 rounded-2xl font-display text-xl font-bold flex items-center gap-2">
+          <span>Test Pistine Geç!</span> <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. KEŞFETME (EXPLORE) — "Test Pisti Laboratuvarı"
+         ============================================================ -->
+    <section id="stage-2" class="stage-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-emerald-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1">2. Aşama • Keşfetme (Explore)</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-950">Test Pisti Laboratuvarı 🧪</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-amber-100 border-2 border-amber-300 text-amber-900 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <span>💪</span> İtme Kuvveti: Sabit
+          </div>
+          <div id="explore-tested-counter" class="bg-sky-100 border-2 border-sky-300 text-sky-900 px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold">
+            Denenen Yüzey: 0/4
+          </div>
+        </div>
+      </div>
+
+      <!-- Canlı Göstergeler + Test Pisti Kanvası -->
+      <div class="park-card p-3 sm:p-4 space-y-3">
+        <!-- Hız & Mesafe Göstergeleri -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-2.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl">⚡</div>
+            <div>
+              <div class="text-[11px] font-extrabold text-sky-600 uppercase">Anlık Hız</div>
+              <div class="font-display text-xl font-bold text-sky-950"><span id="explore-speed-val">0</span> <span class="text-xs font-bold">km/sa</span></div>
+            </div>
+          </div>
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-2.5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center text-xl">📏</div>
+            <div>
+              <div class="text-[11px] font-extrabold text-orange-600 uppercase">Mesafe</div>
+              <div class="font-display text-xl font-bold text-orange-950"><span id="explore-dist-val">0.0</span> <span class="text-xs font-bold">m</span></div>
+            </div>
+          </div>
+          <div class="col-span-2 flex items-center justify-end gap-2">
+            <button id="explore-launch-btn" onclick="launchExploreRun()" class="btn-game btn-orange flex-1 sm:flex-none px-6 py-3 rounded-2xl font-display text-lg font-bold flex items-center justify-center gap-2">
+              <span>KAYDIR!</span> <span>🚀</span>
+            </button>
+            <button onclick="resetExploreTrack()" class="btn-game bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 px-4 py-3 rounded-2xl font-extrabold text-sm">
+              Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <!-- Test Pisti Kanvası -->
+        <div class="relative rounded-2xl overflow-hidden border-2 border-sky-200">
+          <canvas id="explore-canvas" class="canvas-stage" style="height: 240px;"></canvas>
+        </div>
+
+        <!-- 4 Yüzey Seçim Butonu -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <button id="surf-btn-buz" onclick="selectExploreSurface('buz')" class="surface-btn park-card p-3 flex items-center justify-between gap-2 border-3 border-sky-400 bg-sky-50 cursor-pointer hover:scale-[1.02] transition">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-xl bg-cyan-200 border-2 border-cyan-400 flex items-center justify-center text-2xl">🧊</span>
+              <div class="text-left">
+                <div class="font-display font-bold text-sky-950">Buz</div>
+                <div class="text-[11px] font-bold text-cyan-700">Kaygan Pist</div>
+              </div>
+            </div>
+            <span id="surf-check-buz" class="hidden text-emerald-500 text-xl font-black">✓</span>
+          </button>
+
+          <button id="surf-btn-asfalt" onclick="selectExploreSurface('asfalt')" class="surface-btn park-card p-3 flex items-center justify-between gap-2 cursor-pointer hover:scale-[1.02] transition">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-xl bg-slate-300 border-2 border-slate-500 flex items-center justify-center text-2xl">🛣️</span>
+              <div class="text-left">
+                <div class="font-display font-bold text-slate-900">Asfalt</div>
+                <div class="text-[11px] font-bold text-slate-600">Kaykay Pisti</div>
+              </div>
+            </div>
+            <span id="surf-check-asfalt" class="hidden text-emerald-500 text-xl font-black">✓</span>
+          </button>
+
+          <button id="surf-btn-cim" onclick="selectExploreSurface('cim')" class="surface-btn park-card p-3 flex items-center justify-between gap-2 cursor-pointer hover:scale-[1.02] transition">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-xl bg-emerald-200 border-2 border-emerald-500 flex items-center justify-center text-2xl">🌿</span>
+              <div class="text-left">
+                <div class="font-display font-bold text-emerald-950">Halı / Çim</div>
+                <div class="text-[11px] font-bold text-emerald-700">Yumuşak & Kıllı</div>
+              </div>
+            </div>
+            <span id="surf-check-cim" class="hidden text-emerald-500 text-xl font-black">✓</span>
+          </button>
+
+          <button id="surf-btn-kum" onclick="selectExploreSurface('kum')" class="surface-btn park-card p-3 flex items-center justify-between gap-2 cursor-pointer hover:scale-[1.02] transition">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-xl bg-amber-200 border-2 border-amber-500 flex items-center justify-center text-2xl">🏖️</span>
+              <div class="text-left">
+                <div class="font-display font-bold text-amber-950">Kum</div>
+                <div class="text-[11px] font-bold text-amber-700">Çok Pürüzlü</div>
+              </div>
+            </div>
+            <span id="surf-check-kum" class="hidden text-emerald-500 text-xl font-black">✓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Otomatik Canlı Karşılaştırma Grafiği -->
+      <div class="park-card p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-lg font-bold text-sky-950 flex items-center gap-2">
+            <span>📊</span> Deney Sonuçları Grafiği (Gidilen Mesafe)
+          </h3>
+          <span class="text-xs font-bold text-slate-500">Maksimum: 30 m</span>
+        </div>
+        <div class="space-y-2.5">
+          <!-- Buz Bar -->
+          <div class="flex items-center gap-3">
+            <div class="w-24 text-xs sm:text-sm font-extrabold text-cyan-800 flex items-center gap-1.5"><span>🧊</span> Buz</div>
+            <div class="flex-1 h-7 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 p-0.5">
+              <div id="bar-buz" class="h-full bg-gradient-to-r from-cyan-400 to-sky-500 rounded-lg transition-all duration-700 flex items-center justify-end pr-2 text-white text-xs font-extrabold" style="width: 0%;"></div>
+            </div>
+          </div>
+          <!-- Asfalt Bar -->
+          <div class="flex items-center gap-3">
+            <div class="w-24 text-xs sm:text-sm font-extrabold text-slate-700 flex items-center gap-1.5"><span>🛣️</span> Asfalt</div>
+            <div class="flex-1 h-7 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 p-0.5">
+              <div id="bar-asfalt" class="h-full bg-gradient-to-r from-slate-500 to-slate-700 rounded-lg transition-all duration-700 flex items-center justify-end pr-2 text-white text-xs font-extrabold" style="width: 0%;"></div>
+            </div>
+          </div>
+          <!-- Çim Bar -->
+          <div class="flex items-center gap-3">
+            <div class="w-24 text-xs sm:text-sm font-extrabold text-emerald-800 flex items-center gap-1.5"><span>🌿</span> Halı/Çim</div>
+            <div class="flex-1 h-7 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 p-0.5">
+              <div id="bar-cim" class="h-full bg-gradient-to-r from-emerald-400 to-green-600 rounded-lg transition-all duration-700 flex items-center justify-end pr-2 text-white text-xs font-extrabold" style="width: 0%;"></div>
+            </div>
+          </div>
+          <!-- Kum Bar -->
+          <div class="flex items-center gap-3">
+            <div class="w-24 text-xs sm:text-sm font-extrabold text-amber-800 flex items-center gap-1.5"><span>🏖️</span> Kum</div>
+            <div class="flex-1 h-7 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 p-0.5">
+              <div id="bar-kum" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-lg transition-all duration-700 flex items-center justify-end pr-2 text-white text-xs font-extrabold" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Yüzey Tamamlanınca Çıkan Kutlama ve Geçiş -->
+      <div id="explore-complete-box" class="hidden park-card p-5 bg-gradient-to-r from-emerald-50 to-sky-50 border-emerald-300 animate-pop">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="explore-burak-avatar" class="shrink-0"></div>
+            <div>
+              <div class="inline-flex items-center gap-1 bg-amber-400 text-amber-950 text-xs font-black px-2.5 py-0.5 rounded-full mb-1">🔬 Pist Kaşifi Rozeti Kazanıldı!</div>
+              <p class="font-display text-lg sm:text-xl font-bold text-sky-950">"Buzda en uzağa, kumda en kısa mesafeye gittik! Peki bunun sebebi ne?"</p>
+            </div>
+          </div>
+          <button onclick="goToStage(3)" class="btn-game btn-green shrink-0 px-6 py-3.5 rounded-2xl font-display text-lg font-bold flex items-center gap-2">
+            <span>Açıklama Aşamasına Geç</span> <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. AÇIKLAMA (EXPLAIN) — "Mikroskop Altında Pist!"
+         ============================================================ -->
+    <section id="stage-3" class="stage-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-amber-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1">3. Aşama • Açıklama (Explain)</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-950">Mikroskop Altında Pist! 🔬</h2>
+        </div>
+        <div class="bg-white px-4 py-2 rounded-2xl border-2 border-sky-200 text-xs sm:text-sm font-extrabold text-sky-800">
+          Kaydırıcıyı çek ve yüzeylere yakından bak!
+        </div>
+      </div>
+
+      <!-- Mikroskop & Kuvvet Okları Paneli -->
+      <div class="park-card p-4 space-y-4">
+        <!-- Yüzey Sekmeleri + Zoom Slider -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex flex-wrap justify-center gap-2">
+            <button id="exp-tab-buz" onclick="setExplainSurface('buz')" class="exp-tab btn-game px-4 py-2 rounded-xl font-extrabold text-sm bg-cyan-500 text-white shadow">🧊 Buz</button>
+            <button id="exp-tab-asfalt" onclick="setExplainSurface('asfalt')" class="exp-tab btn-game px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-100 text-slate-700 border-2 border-slate-200">🛣️ Asfalt</button>
+            <button id="exp-tab-cim" onclick="setExplainSurface('cim')" class="exp-tab btn-game px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-100 text-slate-700 border-2 border-slate-200">🌿 Çim</button>
+            <button id="exp-tab-kum" onclick="setExplainSurface('kum')" class="exp-tab btn-game px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-100 text-slate-700 border-2 border-slate-200">🏖️ Kum</button>
+          </div>
+
+          <div class="flex items-center gap-3 w-full md:w-80 bg-sky-50 px-4 py-2.5 rounded-2xl border-2 border-sky-200">
+            <span class="text-xl">🔬</span>
+            <div class="flex-1">
+              <div class="flex justify-between text-xs font-extrabold text-sky-900 mb-1">
+                <span>Mikroskop Yakınlaştır</span>
+                <span id="zoom-label" class="text-orange-600">1x</span>
+              </div>
+              <input id="microscope-zoom" type="range" min="1" max="100" value="20" oninput="onZoomChange(this.value)" class="microscope-slider w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Canlı Kuvvet Okları + Mikroskop Merceği Kanvası -->
+        <div class="relative rounded-2xl overflow-hidden border-2 border-sky-200">
+          <canvas id="explain-canvas" class="canvas-stage" style="height: 300px;"></canvas>
+        </div>
+      </div>
+
+      <!-- 3 Kısa Görsel Kavram Kartı -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="park-card p-4 flex items-center gap-3.5 border-cyan-200 bg-cyan-50/50">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-200 flex items-center justify-center text-3xl shrink-0">🧊</div>
+          <div>
+            <div class="font-display text-lg font-bold text-cyan-950">Pürüz Az → Sürtünme Az</div>
+            <div class="text-xs font-bold text-cyan-700">Düz yüzeylerde hareket kolaydır.</div>
+          </div>
+        </div>
+
+        <div class="park-card p-4 flex items-center gap-3.5 border-orange-200 bg-orange-50/50">
+          <div class="w-14 h-14 rounded-2xl bg-orange-200 flex items-center justify-center text-3xl shrink-0">🏖️</div>
+          <div>
+            <div class="font-display text-lg font-bold text-orange-950">Pürüz Çok → Sürtünme Çok</div>
+            <div class="text-xs font-bold text-orange-700">Girintiler hareketi zorlaştırır.</div>
+          </div>
+        </div>
+
+        <div class="park-card p-4 flex items-center gap-3.5 border-rose-200 bg-rose-50/50">
+          <div class="w-14 h-14 rounded-2xl bg-rose-200 flex items-center justify-center text-3xl shrink-0">↔️</div>
+          <div>
+            <div class="font-display text-lg font-bold text-rose-950">Harekete Zıt Yönlüdür</div>
+            <div class="text-xs font-bold text-rose-700">Sürtünme her zaman yavaşlatır.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kilit Açılınca Geçiş Butonu -->
+      <div id="explain-next-wrap" class="hidden flex flex-col sm:flex-row items-center justify-between gap-4 park-card p-4 bg-gradient-to-r from-amber-50 to-sky-50 border-amber-300 animate-pop">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">🔍</span>
+          <div>
+            <div class="text-xs font-black text-amber-700 uppercase">Bilim Dedektifi Rozeti Kazanıldı!</div>
+            <div class="font-display text-lg font-bold text-sky-950">Artık sürtünmenin sırrını çözdün! Şimdi günlük hayatta uygulayalım.</div>
+          </div>
+        </div>
+        <button onclick="goToStage(4)" class="btn-game btn-orange shrink-0 px-6 py-3.5 rounded-2xl font-display text-lg font-bold flex items-center gap-2">
+          <span>Derinleştirmeye Geç</span> <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. DERİNLEŞTİRME (ELABORATE) — "Pist Tamircisi & Ortam Uzmanı"
+         ============================================================ -->
+    <section id="stage-4" class="stage-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-orange-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1">4. Aşama • Derinleştirme (Elaborate)</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-950">Pist Tamircisi & Ortam Uzmanı 🛠️</h2>
+        </div>
+        <!-- Görev Adım Noktaları (1/5 - 5/5) -->
+        <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl border-2 border-sky-200">
+          <span class="text-xs font-extrabold text-slate-500">Görev:</span>
+          <div id="elab-dots" class="flex items-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Görev Sahnesi -->
+      <div class="park-card p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 id="elab-title" class="font-display text-xl sm:text-2xl font-bold text-sky-950">1. Gıcırdayan Kaykay Tekerleği</h3>
+          <span id="elab-env-badge" class="bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-xs font-extrabold">Katı Yüzey</span>
+        </div>
+
+        <!-- Canlı Görev Kanvası -->
+        <div class="relative rounded-2xl overflow-hidden border-2 border-sky-200">
+          <canvas id="elaborate-canvas" class="canvas-stage" style="height: 250px;"></canvas>
+        </div>
+
+        <!-- Burak'ın Yönlendirmesi / Dönütü -->
+        <div id="elab-feedback-box" class="flex items-center gap-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
+          <div id="elab-burak-avatar" class="shrink-0"></div>
+          <p id="elab-feedback-text" class="font-extrabold text-sky-950 text-sm sm:text-base">
+            Tekerlek sıkıştı ve dönmüyor! Sence ne yapmalıyız?
+          </p>
+        </div>
+
+        <!-- 2 Büyük Resimli Eylem Kartı -->
+        <div id="elab-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Sonraki Görev Butonu -->
+        <div id="elab-next-wrap" class="hidden flex justify-center pt-1 animate-pop">
+          <button id="elab-next-btn" onclick="nextElaborateChallenge()" class="btn-game btn-green px-8 py-3.5 rounded-2xl font-display text-xl font-bold flex items-center gap-2">
+            <span>Sonraki Görev</span> <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. DEĞERLENDİRME (EVALUATE) — "Şampiyonluk Turu"
+         ============================================================ -->
+    <section id="stage-5" class="stage-section hidden space-y-5">
+      <!-- Quiz Görünümü -->
+      <div id="eval-quiz-view" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-purple-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1">5. Aşama • Değerlendirme (Evaluate)</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-950">Şampiyonluk Turu 🏆</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-amber-100 border-2 border-amber-300 text-amber-900 px-4 py-1.5 rounded-2xl font-extrabold text-sm flex items-center gap-1.5">
+              <span>⭐</span> <span id="eval-star-count">0</span> / 5 Yıldız
+            </div>
+            <div class="bg-white border-2 border-sky-200 text-sky-900 px-4 py-1.5 rounded-2xl font-extrabold text-sm">
+              Soru <span id="eval-q-num">1</span>/5
+            </div>
+          </div>
+        </div>
+
+        <div class="park-card p-5 sm:p-6 space-y-5">
+          <!-- Soru Görseli (SVG / Mini Sahne) -->
+          <div id="eval-visual-area" class="w-full rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 flex items-center justify-center min-h-[170px]"></div>
+
+          <!-- Soru Metni -->
+          <h3 id="eval-question-text" class="font-display text-xl sm:text-2xl font-bold text-center text-sky-950"></h3>
+
+          <!-- Seçenekler veya Sıralama Alanı -->
+          <div id="eval-options-area"></div>
+
+          <!-- Anlık Dönüt -->
+          <div id="eval-feedback" class="hidden rounded-2xl p-4 text-center font-extrabold text-base animate-pop"></div>
+
+          <!-- Sonraki Soru Butonu -->
+          <div id="eval-next-wrap" class="hidden flex justify-center">
+            <button id="eval-next-btn" onclick="nextEvalQuestion()" class="btn-game btn-orange px-8 py-3.5 rounded-2xl font-display text-xl font-bold flex items-center gap-2">
+              <span>Sonraki Soru</span> <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FİNAL ŞAMPİYONLUK EKRANI -->
+      <div id="eval-victory-view" class="hidden">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-300 bg-gradient-to-b from-sky-400 via-sky-200 to-amber-100 p-6 sm:p-8 text-center">
+          <!-- Konfeti Kanvası -->
+          <canvas id="victory-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+          <div class="relative z-10 max-w-2xl mx-auto space-y-5 animate-pop">
+            <div class="inline-flex items-center gap-2 bg-amber-400 text-amber-950 px-5 py-1.5 rounded-full font-black text-sm shadow-md border-2 border-white">
+              <span>🏆</span> PİST ŞAMPİYONU KUPASI <span>🏆</span>
+            </div>
+
+            <div class="flex justify-center items-center gap-4">
+              <div class="text-7xl sm:text-8xl animate-float">🏆</div>
+              <div id="victory-burak-avatar"></div>
+            </div>
+
+            <div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-sky-950">
+                Tebrikler, <span id="victory-student-name" class="text-orange-600">Şampiyon Bilim İnsanı</span>!
+              </h2>
+              <p class="font-extrabold text-sky-800 text-base sm:text-lg mt-1">
+                5E Sürtünme Parkı yolculuğunu başarıyla tamamladın!
+              </p>
+            </div>
+
+            <!-- Skor ve Rozetler -->
+            <div class="bg-white/90 backdrop-blur rounded-3xl p-5 border-3 border-white shadow-xl space-y-4">
+              <div class="flex items-center justify-center gap-2 text-2xl sm:text-3xl font-display font-bold text-amber-600">
+                <span>⭐</span> <span id="victory-score-text">5 / 5 Yıldız</span> <span>⭐</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 flex flex-col items-center">
+                  <span class="text-3xl mb-1">🔬</span>
+                  <span class="text-xs font-extrabold text-sky-900">Pist Kaşifi</span>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex flex-col items-center">
+                  <span class="text-3xl mb-1">🔍</span>
+                  <span class="text-xs font-extrabold text-amber-900">Bilim Dedektifi</span>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 flex flex-col items-center">
+                  <span class="text-3xl mb-1">🛠️</span>
+                  <span class="text-xs font-extrabold text-emerald-900">Usta Tamirci</span>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 flex flex-col items-center">
+                  <span class="text-3xl mb-1">🏆</span>
+                  <span class="text-xs font-extrabold text-purple-900">Pist Şampiyonu</span>
+                </div>
+              </div>
+
+              <!-- Kısa Öğrenme Özeti -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-extrabold text-slate-700 pt-2 border-t border-slate-200">
+                <div class="bg-slate-50 rounded-xl p-2">🧊 Pürüz az → Sürtünme az</div>
+                <div class="bg-slate-50 rounded-xl p-2">🏖️ Pürüz çok → Sürtünme çok</div>
+                <div class="bg-slate-50 rounded-xl p-2">↔️ Harekete zıt yönlüdür</div>
+              </div>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="goToStage(2)" class="btn-game btn-blue px-6 py-3.5 rounded-2xl font-display text-lg font-bold flex items-center gap-2">
+                <span>Test Pistine Dön</span> <span>🛹</span>
+              </button>
+              <button onclick="restartAll()" class="btn-game btn-orange px-6 py-3.5 rounded-2xl font-display text-lg font-bold flex items-center gap-2">
+                <span>Baştan Başla</span> <span>🔄</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================================
+       SÜRTÜNME PARKI — ANA UYGULAMA MANTIĞI (5E ÖĞRETİM MODELİ)
+       ============================================================================ */
+
+    // -------------------- GLOBAL DURUM (STATE) --------------------
+    const state = {
+      currentStage: 0,
+      maxUnlockedStage: 1,
+      studentName: '',
+      soundEnabled: true,
+      badges: {
+        explore: false,
+        explain: false,
+        elaborate: false,
+        evaluate: false
+      },
+      engagePrediction: null,
+      explore: {
+        selectedSurface: 'buz',
+        tested: { buz: false, asfalt: false, cim: false, kum: false },
+        distances: { buz: 0, asfalt: 0, cim: 0, kum: 0 },
+        running: false
+      },
+      explain: {
+        surface: 'buz',
+        zoom: 20,
+        inspectedSurfaces: new Set(['buz']),
+        zoomedHigh: false
+      },
+      elaborate: {
+        currentIndex: 0,
+        solved: [false, false, false, false, false]
+      },
+      evaluate: {
+        currentIndex: 0,
+        stars: 0,
+        answered: false,
+        orderSelection: []
+      }
+    };
+
+    // -------------------- WEB AUDIO API SES EFEKTLERİ --------------------
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const icon = state.soundEnabled ? '🔊' : '🔇';
+      const mainBtn = document.getElementById('sound-toggle-btn');
+      const welcomeBtn = document.getElementById('welcome-sound-btn');
+      if (mainBtn) mainBtn.textContent = icon;
+      if (welcomeBtn) welcomeBtn.textContent = icon;
+      if (state.soundEnabled) playClick();
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.12, delay = 0) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startAt = ctx.currentTime + delay;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + duration + 0.02);
+      } catch (e) {
+        // Ses çalma engellenirse sessizce devam et
+      }
+    }
+
+    function playClick() {
+      playTone(540, 0.07, 'triangle', 0.12);
+    }
+
+    function playCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0.14, 0);
+      playTone(659.25, 0.14, 'triangle', 0.14, 0.09);
+      playTone(783.99, 0.22, 'triangle', 0.14, 0.18);
+    }
+
+    function playWrong() {
+      playTone(260, 0.16, 'sawtooth', 0.09, 0);
+      playTone(195, 0.22, 'sawtooth', 0.09, 0.14);
+    }
+
+    function playBadgeFanfare() {
+      playTone(523.25, 0.12, 'triangle', 0.15, 0);
+      playTone(659.25, 0.12, 'triangle', 0.15, 0.1);
+      playTone(783.99, 0.12, 'triangle', 0.15, 0.2);
+      playTone(1046.5, 0.35, 'triangle', 0.16, 0.3);
+    }
+
+    function playVictoryMelody() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = [0, 0.12, 0.24, 0.36, 0.56, 0.68];
+      notes.forEach((n, i) => playTone(n, i === notes.length - 1 ? 0.45 : 0.14, 'triangle', 0.15, times[i]));
+    }
+
+    function playSurfaceRollSound(surfKey) {
+      if (!state.soundEnabled) return;
+      const baseFreq = surfKey === 'buz' ? 680 : surfKey === 'asfalt' ? 380 : surfKey === 'cim' ? 240 : 170;
+      const type = surfKey === 'buz' ? 'sine' : surfKey === 'asfalt' ? 'triangle' : 'sawtooth';
+      playTone(baseFreq, 0.18, type, 0.08, 0);
+      playTone(baseFreq * 0.82, 0.24, type, 0.06, 0.16);
+    }
+
+    // -------------------- ANİMASYON & KANVAS YARDIMCILARI --------------------
+    let activeRafId = null;
+
+    function stopActiveAnimation() {
+      if (activeRafId !== null) {
+        cancelAnimationFrame(activeRafId);
+        activeRafId = null;
+      }
+    }
+
+    function setupCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(rect.width || canvas.clientWidth || 640));
+      const h = Math.max(1, Math.floor(rect.height || canvas.clientHeight || 250));
+      const targetW = Math.floor(w * dpr);
+      const targetH = Math.floor(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    // -------------------- BURAK AVATAR SVG (KONUŞMA BALONLARI İÇİN - 2D OYUN STİLİ) --------------------
+    function getBurakAvatarSVG(mood = 'happy', size = 72) {
+      const mouth = mood === 'surprised'
+        ? `<ellipse cx="34" cy="44" rx="3.8" ry="4.5" fill="#7C2D12" stroke="#2C1E1A" stroke-width="1.5"/>`
+        : mood === 'cheering'
+        ? `<path d="M26 41 Q34 50 42 41 Z" fill="#EF4444" stroke="#2C1E1A" stroke-width="1.8"/>`
+        : `<path d="M27 42 Q34 48 41 42" stroke="#2C1E1A" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
+
+      const brows = mood === 'surprised'
+        ? `<path d="M24 30 Q28 27 31 30" stroke="#2C1E1A" stroke-width="2" fill="none" stroke-linecap="round"/>
+           <path d="M37 30 Q40 27 44 30" stroke="#2C1E1A" stroke-width="2" fill="none" stroke-linecap="round"/>`
+        : `<path d="M24 31 Q28 29 31 31" stroke="#6D4329" stroke-width="2" fill="none" stroke-linecap="round"/>
+           <path d="M37 31 Q40 29 44 31" stroke="#6D4329" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 68 68" class="drop-shadow-md">
+          <circle cx="34" cy="34" r="31" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/>
+          <!-- Yeşil Kapüşonlu Hırka & Sarı-Beyaz Çizgili Tişört Yakası -->
+          <path d="M14 60 Q34 48 54 60 L54 65 L14 65 Z" fill="#53A85A" stroke="#2C1E1A" stroke-width="2"/>
+          <path d="M26 53 L42 53 L40 65 L28 65 Z" fill="#FFFFFF" stroke="#2C1E1A" stroke-width="1.5"/>
+          <rect x="27" y="56" width="14" height="3" fill="#FCD34D"/>
+          <!-- Ters Haki Şapka Siperliği (Arkaya Doğru) -->
+          <path d="M16 26 L6 28 Q5 23 16 21 Z" fill="#6E734E" stroke="#2C1E1A" stroke-width="2"/>
+          <!-- Kulak -->
+          <circle cx="19" cy="37" r="4" fill="#F6C5A2" stroke="#2C1E1A" stroke-width="1.8"/>
+          <!-- Yüz -->
+          <circle cx="34" cy="36" r="15" fill="#F6C5A2" stroke="#2C1E1A" stroke-width="2.2"/>
+          <!-- Şapka Altından Çıkan Kabarık Kahverengi Saçlar -->
+          <path d="M19 30 Q23 20 34 21 Q45 20 49 30 Q43 26 38 29 Q33 24 28 29 Q23 26 19 30 Z" fill="#6D4329" stroke="#2C1E1A" stroke-width="1.8"/>
+          <!-- Ters Haki Şapka Kubbesi & Arka Kayışı -->
+          <path d="M17 25 C17 11, 51 11, 51 25 Z" fill="#9EA374" stroke="#2C1E1A" stroke-width="2.2"/>
+          <rect x="28" y="21" width="12" height="4" rx="2" fill="#6E734E" stroke="#2C1E1A" stroke-width="1.5"/>
+          <!-- Gözler & Parlama -->
+          <circle cx="28" cy="36" r="3" fill="#2C1E1A"/>
+          <circle cx="29" cy="35" r="1.1" fill="#FFFFFF"/>
+          <circle cx="40" cy="36" r="3" fill="#2C1E1A"/>
+          <circle cx="41" cy="35" r="1.1" fill="#FFFFFF"/>
+          <!-- Yanaklar -->
+          <ellipse cx="23" cy="40" rx="2.5" ry="1.4" fill="#FCA5A5" opacity="0.7"/>
+          <ellipse cx="45" cy="40" rx="2.5" ry="1.4" fill="#FCA5A5" opacity="0.7"/>
+          ${brows}
+          ${mouth}
+        </svg>
+      `;
+    }
+
+    // -------------------- FİNAL EKRANI: TAM BOY KUPALI BURAK SVG (LİLA TEKERLEKLİ KAYKAY) --------------------
+    function getBurakTrophySVG(size = 155) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 160 160" class="drop-shadow-lg">
+          <!-- Altın Kupa (Sağ Elde) -->
+          <g transform="translate(108, 12) rotate(10)">
+            <path d="M6 10 H30 L26 28 Q18 35 10 28 Z" fill="#FACC15" stroke="#2C1E1A" stroke-width="2.5"/>
+            <path d="M6 14 Q0 14 2 22 Q4 26 9 24" fill="none" stroke="#CA8A04" stroke-width="2.5"/>
+            <path d="M30 14 Q36 14 34 22 Q32 26 27 24" fill="none" stroke="#CA8A04" stroke-width="2.5"/>
+            <rect x="15" y="31" width="6" height="8" fill="#EAB308" stroke="#2C1E1A" stroke-width="2"/>
+            <rect x="9" y="39" width="18" height="6" rx="2" fill="#92400E" stroke="#2C1E1A" stroke-width="2"/>
+            <text x="18" y="24" text-anchor="middle" font-size="12" fill="#FFFFFF">★</text>
+          </g>
+          <!-- Lila Tekerlekli Kaykay -->
+          <g transform="translate(22, 128) rotate(-7)">
+            <rect x="0" y="0" width="96" height="10" rx="5" fill="#D9A066" stroke="#2C1E1A" stroke-width="2.5"/>
+            <rect x="4" y="-1" width="88" height="4" rx="2" fill="#334155"/>
+            <rect x="18" y="10" width="9" height="5" fill="#94A3B8" stroke="#2C1E1A" stroke-width="1.8"/>
+            <rect x="69" y="10" width="9" height="5" fill="#94A3B8" stroke="#2C1E1A" stroke-width="1.8"/>
+            <circle cx="22" cy="18" r="7.5" fill="#C084FC" stroke="#6B21A8" stroke-width="2.4"/>
+            <circle cx="22" cy="18" r="3" fill="#E9D5FF"/>
+            <circle cx="74" cy="18" r="7.5" fill="#C084FC" stroke="#6B21A8" stroke-width="2.4"/>
+            <circle cx="74" cy="18" r="3" fill="#E9D5FF"/>
+          </g>
+          <!-- Bacaklar (Kot Pantolon) & Kahverengi Ayakkabılar -->
+          <path d="M62 96 L52 124 L64 126 L72 102" fill="#4E7DA6" stroke="#2C1E1A" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M78 96 L92 118 L82 124 L68 102" fill="#4E7DA6" stroke="#2C1E1A" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Ayakkabılar -->
+          <rect x="44" y="121" width="22" height="9" rx="4" fill="#7C523B" stroke="#2C1E1A" stroke-width="2"/>
+          <rect x="44" y="127" width="22" height="3.5" rx="1.5" fill="#FFFFFF" stroke="#2C1E1A" stroke-width="1.2"/>
+          <rect x="78" y="115" width="22" height="9" rx="4" fill="#7C523B" stroke="#2C1E1A" stroke-width="2"/>
+          <rect x="78" y="121" width="22" height="3.5" rx="1.5" fill="#FFFFFF" stroke="#2C1E1A" stroke-width="1.2"/>
+          <!-- Gövde: Sarı-Beyaz Çizgili Tişört + Açık Yeşil Kapüşonlu Hırka -->
+          <rect x="58" y="64" width="26" height="34" rx="6" fill="#FFFFFF" stroke="#2C1E1A" stroke-width="2.2"/>
+          <rect x="59" y="70" width="24" height="5" fill="#FCD34D"/>
+          <rect x="59" y="80" width="24" height="5" fill="#FCD34D"/>
+          <rect x="59" y="90" width="24" height="5" fill="#FCD34D"/>
+          <!-- Hırka Yanları ve Kollar -->
+          <path d="M58 64 L50 66 L48 98 L62 98 L62 64 Z" fill="#53A85A" stroke="#2C1E1A" stroke-width="2.2"/>
+          <path d="M84 64 L92 66 L94 98 L80 98 L80 64 Z" fill="#53A85A" stroke="#2C1E1A" stroke-width="2.2"/>
+          <!-- Havada Kollar -->
+          <path d="M52 70 L32 54 L39 46 L58 62 Z" fill="#53A85A" stroke="#2C1E1A" stroke-width="2.2"/>
+          <circle cx="33" cy="49" r="6" fill="#F6C5A2" stroke="#2C1E1A" stroke-width="2"/>
+          <path d="M90 68 L112 46 L119 53 L95 76 Z" fill="#53A85A" stroke="#2C1E1A" stroke-width="2.2"/>
+          <circle cx="116" cy="48" r="6" fill="#F6C5A2" stroke="#2C1E1A" stroke-width="2"/>
+          <!-- Kafa & Ters Haki Şapka -->
+          <path d="M51 35 L38 38 Q37 31 51 29 Z" fill="#6E734E" stroke="#2C1E1A" stroke-width="2.2"/>
+          <circle cx="71" cy="44" r="18" fill="#F6C5A2" stroke="#2C1E1A" stroke-width="2.4"/>
+          <path d="M53 38 Q58 26 71 27 Q84 26 89 38 Q82 33 76 36 Q71 30 65 36 Q59 33 53 38 Z" fill="#6D4329" stroke="#2C1E1A" stroke-width="1.8"/>
+          <path d="M51 33 C51 16, 91 16, 91 33 Z" fill="#9EA374" stroke="#2C1E1A" stroke-width="2.4"/>
+          <rect x="64" y="28" width="14" height="4.5" rx="2" fill="#6E734E" stroke="#2C1E1A" stroke-width="1.6"/>
+          <!-- Mutlu Yüz -->
+          <path d="M61 42 Q64 38 67 42" stroke="#2C1E1A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M75 42 Q78 38 81 42" stroke="#2C1E1A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M63 48 Q71 57 79 48 Z" fill="#EF4444" stroke="#2C1E1A" stroke-width="2"/>
+        </svg>
+      `;
+    }
+
+    // -------------------- BURAK KANVAS ÇİZİMİ (2D OYUN KARAKTERİ + LİLA TEKERLEKLİ KAYKAY) --------------------
+    function drawBurak(ctx, x, y, scale = 1, opts = {}) {
+      const {
+        wheelAngle = 0,
+        mood = 'happy',
+        tilt = 0,
+        pushing = false,
+        noBoard = false,
+        sitting = false,
+        harness = false
+      } = opts;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.rotate(tilt);
+
+      // Gölge (kaykay varsa)
+      if (!noBoard) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+        ctx.beginPath();
+        ctx.ellipse(0, 4, 36, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // LİLA KAYKAY TEKERLEKLERİ (#C084FC dış, #E9D5FF göbek, #6B21A8 kenar)
+        [-20, 20].forEach(wx => {
+          // Metalik truck
+          ctx.fillStyle = '#94A3B8';
+          ctx.strokeStyle = '#2C1E1A';
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(wx - 4, -10, 8, 5);
+          ctx.strokeRect(wx - 4, -10, 8, 5);
+
+          ctx.save();
+          ctx.translate(wx, -4);
+          ctx.rotate(wheelAngle);
+          ctx.fillStyle = '#C084FC';
+          ctx.strokeStyle = '#6B21A8';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // İç göbek (lila parlama)
+          ctx.fillStyle = '#E9D5FF';
+          ctx.beginPath();
+          ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+          // Dönüş çizgisi
+          ctx.strokeStyle = '#6B21A8';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-4.5, 0); ctx.lineTo(-2.5, 0);
+          ctx.moveTo(2.5, 0); ctx.lineTo(4.5, 0);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Ahşap / Gri Zımparalı Kaykay Tahtası
+        ctx.fillStyle = '#D9A066';
+        ctx.strokeStyle = '#2C1E1A';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(-34, -16, 68, 7.5, 4);
+        ctx.fill();
+        ctx.stroke();
+        // Üst grip tape
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(-30, -16, 60, 3);
+      }
+
+      // Bacaklar (Kot Pantolon #4E7DA6)
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 11.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const drawLeg = (x1, y1, x2, y2, x3, y3) => {
+        ctx.strokeStyle = '#2C1E1A';
+        ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.stroke();
+        ctx.strokeStyle = '#4E7DA6';
+        ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.stroke();
+      };
+
+      const drawSneaker = (sx, sy) => {
+        ctx.fillStyle = '#7C523B';
+        ctx.strokeStyle = '#2C1E1A';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(sx - 6, sy - 6, 17, 8, 4);
+        ctx.fill();
+        ctx.stroke();
+        // Beyaz taban
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(sx - 5, sy, 15, 2.5);
+      };
+
+      if (sitting) {
+        // Su kaydırağında oturan poz
+        drawLeg(-2, -32, 16, -24, 24, -14);
+        drawLeg(4, -32, 22, -26, 28, -16);
+        drawSneaker(22, -13);
+        drawSneaker(26, -15);
+      } else {
+        // Arka bacak
+        if (pushing) {
+          drawLeg(-5, -36, -18, -24, -24, -8);
+          drawSneaker(-28, -7);
+        } else {
+          drawLeg(-5, -36, -14, -26, -14, -18);
+          drawSneaker(-18, -17);
+        }
+        // Ön bacak
+        drawLeg(6, -36, 14, -26, 13, -18);
+        drawSneaker(10, -17);
+      }
+
+      // Gövde: Sarı-Beyaz Çizgili Tişört + Açık Yeşil Kapüşonlu Hırka
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(-12, -64, 24, 30, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sarı çizgiler
+      ctx.fillStyle = '#FCD34D';
+      ctx.fillRect(-10, -58, 20, 4);
+      ctx.fillRect(-10, -50, 20, 4);
+      ctx.fillRect(-10, -42, 20, 4);
+
+      // Yeşil Kapüşonlu Hırka Yan Panelleri (#53A85A)
+      ctx.fillStyle = '#53A85A';
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(-15, -64, 11, 30, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.roundRect(4, -64, 11, 30, 5);
+      ctx.fill();
+      ctx.stroke();
+      // Kapüşon yakası
+      ctx.fillStyle = '#3D8544';
+      ctx.beginPath();
+      ctx.ellipse(-6, -63, 8, 4, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Paraşüt kemeri (sadece paraşüt sahnesinde)
+      if (harness) {
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-10, -64); ctx.lineTo(-10, -35);
+        ctx.moveTo(10, -64); ctx.lineTo(10, -35);
+        ctx.moveTo(-12, -48); ctx.lineTo(12, -48);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Kollar (Yeşil Hırka Kolları)
+      const drawArm = (x1, y1, x2, y2) => {
+        ctx.strokeStyle = '#2C1E1A';
+        ctx.lineWidth = 10.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.strokeStyle = '#53A85A';
+        ctx.lineWidth = 6.5;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        // El
+        ctx.fillStyle = '#F6C5A2';
+        ctx.strokeStyle = '#2C1E1A';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(x2, y2, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      };
+
+      if (mood === 'cheering') {
+        drawArm(-12, -57, -26, -74);
+        drawArm(12, -57, 26, -74);
+      } else if (mood === 'surprised') {
+        drawArm(-12, -57, -27, -64);
+        drawArm(12, -57, 27, -64);
+      } else {
+        drawArm(-12, -57, -26, -47);
+        drawArm(12, -57, 26, -50);
+      }
+
+      // Kafa
+      // Ters Haki Şapka Siperliği (Arkaya Doğru)
+      ctx.fillStyle = '#6E734E';
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-12, -80);
+      ctx.lineTo(-24, -77);
+      ctx.quadraticCurveTo(-24, -83, -12, -84);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Yüz
+      ctx.fillStyle = '#F6C5A2';
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, -76, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Kabarık Kahverengi Saçlar (#6D4329)
+      ctx.fillStyle = '#6D4329';
+      ctx.beginPath();
+      ctx.moveTo(-13, -80);
+      ctx.quadraticCurveTo(-6, -88, 3, -84);
+      ctx.quadraticCurveTo(10, -88, 14, -78);
+      ctx.quadraticCurveTo(8, -81, 3, -78);
+      ctx.quadraticCurveTo(-4, -82, -13, -80);
+      ctx.fill();
+      ctx.stroke();
+
+      // Ters Haki Şapka Kubbesi (#9EA374)
+      ctx.fillStyle = '#9EA374';
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, -80, 15, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Şapka arka kayışı
+      ctx.fillStyle = '#6E734E';
+      ctx.fillRect(-10, -83, 8, 3.5);
+
+      // Yüz İfadesi (Büyük Parlak Gözler)
+      ctx.fillStyle = '#2C1E1A';
+      ctx.beginPath();
+      ctx.arc(4, -75, 2.3, 0, Math.PI * 2);
+      ctx.arc(10.5, -75, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(4.8, -75.8, 0.9, 0, Math.PI * 2);
+      ctx.arc(11.3, -75.8, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#2C1E1A';
+      ctx.lineWidth = 2;
+      if (mood === 'surprised') {
+        ctx.fillStyle = '#7C2D12';
+        ctx.beginPath();
+        ctx.ellipse(7, -68, 3, 3.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = 'bold 17px Fredoka';
+        ctx.fillStyle = '#EF4444';
+        ctx.fillText('?!', 17, -92);
+      } else {
+        ctx.beginPath();
+        ctx.arc(7, -70, 4.2, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // -------------------- ROZET & NAVİGASYON YÖNETİMİ --------------------
+    function unlockBadge(key, icon, title) {
+      if (state.badges[key]) return;
+      state.badges[key] = true;
+      playBadgeFanfare();
+
+      const slot = document.getElementById(`badge-slot-${key}`);
+      if (slot) {
+        slot.classList.remove('grayscale', 'opacity-50', 'bg-slate-200/80', 'text-slate-400');
+        slot.classList.add('bg-amber-100', 'border-2', 'border-amber-400', 'shadow-sm', 'badge-unlocked');
+      }
+
+      // Toast göster
+      const toast = document.getElementById('badge-toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-title').textContent = title;
+      toast.classList.remove('opacity-0', 'translate-x-12');
+      toast.classList.add('opacity-100', 'translate-x-0');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-x-0');
+        toast.classList.add('opacity-0', 'translate-x-12');
+      }, 3200);
+    }
+
+    function updateNavUI() {
+      const header = document.getElementById('main-header');
+      if (state.currentStage === 0) {
+        header.classList.add('hidden');
+        return;
+      }
+      header.classList.remove('hidden');
+
+      // İlerleme çubuğu ve kaykay konumu
+      const pct = ((state.currentStage - 1) / 4) * 100;
+      document.getElementById('track-progress-fill').style.width = `${pct}%`;
+      const skateLeft = 6 + ((state.currentStage - 1) / 4) * 84;
+      document.getElementById('track-skateboard-icon').style.left = `calc(${skateLeft}% - 10px)`;
+
+      // Bayrak durumları
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`nav-stage-${i}`);
+        btn.classList.remove('bg-sky-100', 'text-sky-900', 'ring-2', 'ring-sky-400', 'text-slate-400', 'opacity-50', 'cursor-not-allowed', 'text-emerald-700');
+        if (i === state.currentStage) {
+          btn.classList.add('bg-sky-100', 'text-sky-900', 'ring-2', 'ring-sky-400');
+        } else if (i <= state.maxUnlockedStage) {
+          btn.classList.add('text-emerald-700', 'hover:bg-emerald-50', 'cursor-pointer');
+        } else {
+          btn.classList.add('text-slate-400', 'opacity-50', 'cursor-not-allowed');
+        }
+      }
+    }
+
+    function tryGoToStage(stageNum) {
+      if (stageNum <= state.maxUnlockedStage) {
+        playClick();
+        goToStage(stageNum);
+      } else {
+        playWrong();
+      }
+    }
+
+    function goToStage(stageNum) {
+      stopActiveAnimation();
+      state.currentStage = stageNum;
+      if (stageNum > state.maxUnlockedStage) {
+        state.maxUnlockedStage = stageNum;
+      }
+
+      document.querySelectorAll('.stage-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`stage-${stageNum}`).classList.remove('hidden');
+      updateNavUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Sahneye özel başlatıcılar
+      if (stageNum === 0) initWelcomeCanvas();
+      else if (stageNum === 1) initEngageStage();
+      else if (stageNum === 2) initExploreStage();
+      else if (stageNum === 3) initExplainStage();
+      else if (stageNum === 4) initElaborateStage();
+      else if (stageNum === 5) initEvaluateStage();
+    }
+
+    function startJourney() {
+      playClick();
+      const input = document.getElementById('student-name-input').value.trim();
+      state.studentName = input || 'Bilim İnsanı';
+      document.getElementById('student-name-text').textContent = state.studentName;
+      document.getElementById('student-name-pill').classList.remove('hidden');
+      goToStage(1);
+    }
+
+    function restartAll() {
+      playClick();
+      state.maxUnlockedStage = 1;
+      state.engagePrediction = null;
+      state.explore.tested = { buz: false, asfalt: false, cim: false, kum: false };
+      state.explore.distances = { buz: 0, asfalt: 0, cim: 0, kum: 0 };
+      state.explain.inspectedSurfaces = new Set(['buz']);
+      state.explain.zoomedHigh = false;
+      state.elaborate.currentIndex = 0;
+      state.elaborate.solved = [false, false, false, false, false];
+      state.evaluate.currentIndex = 0;
+      state.evaluate.stars = 0;
+      state.evaluate.answered = false;
+      state.evaluate.orderSelection = [];
+      document.getElementById('eval-victory-view').classList.add('hidden');
+      document.getElementById('eval-quiz-view').classList.remove('hidden');
+      document.getElementById('explore-complete-box').classList.add('hidden');
+      document.getElementById('engage-next-wrap').classList.add('hidden');
+      document.getElementById('explain-next-wrap').classList.add('hidden');
+      ['buz', 'asfalt', 'cim', 'kum'].forEach(s => {
+        document.getElementById(`surf-check-${s}`).classList.add('hidden');
+        document.getElementById(`bar-${s}`).style.width = '0%';
+        document.getElementById(`bar-${s}`).textContent = '';
+      });
+      goToStage(0);
+    }
+
+    /* ============================================================================
+       0. KARŞILAMA EKRANI (CANLI KAYKAY PARKI ANİMASYONU)
+       ============================================================================ */
+    function initWelcomeCanvas() {
+      const canvas = document.getElementById('welcome-canvas');
+      let t = 0;
+
+      function loop() {
+        const { ctx, w, h } = setupCanvas(canvas);
+        t += 0.016;
+
+        // Gökyüzü
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#38BDF8');
+        skyGrad.addColorStop(0.65, '#BAE6FD');
+        skyGrad.addColorStop(1, '#E0F2FE');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Güneş
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.arc(w - 85, 78, 36, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.25)';
+        ctx.beginPath();
+        ctx.arc(w - 85, 78, 48 + Math.sin(t * 2) * 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bulutlar
+        const drawCloud = (cx, cy, s) => {
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 22 * s, 0, Math.PI * 2);
+          ctx.arc(cx + 22 * s, cy - 8 * s, 26 * s, 0, Math.PI * 2);
+          ctx.arc(cx + 48 * s, cy, 20 * s, 0, Math.PI * 2);
+          ctx.fill();
+        };
+        drawCloud(((t * 18) % (w + 180)) - 90, 95, 1.0);
+        drawCloud(((t * 12 + w * 0.5) % (w + 180)) - 90, 140, 0.75);
+
+        // Uzak Tepeler
+        ctx.fillStyle = '#86EFAC';
+        ctx.beginPath();
+        ctx.moveTo(0, h - 110);
+        ctx.quadraticCurveTo(w * 0.25, h - 180, w * 0.55, h - 110);
+        ctx.quadraticCurveTo(w * 0.8, h - 165, w, h - 115);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.fill();
+
+        // Kaykay Rampası (Sağda)
+        ctx.fillStyle = '#FB923C';
+        ctx.beginPath();
+        ctx.moveTo(w - 160, h - 70);
+        ctx.quadraticCurveTo(w - 60, h - 75, w, h - 155);
+        ctx.lineTo(w, h - 70);
+        ctx.closePath();
+        ctx.fill();
+
+        // Çim ve Pist Zemini
+        ctx.fillStyle = '#22C55E';
+        ctx.fillRect(0, h - 78, w, 78);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(0, h - 62, w, 34);
+        // Pist şeritleri
+        ctx.fillStyle = '#FACC15';
+        for (let sx = 0; sx < w; sx += 55) {
+          ctx.fillRect(sx, h - 47, 28, 4);
+        }
+
+        // Burak Sürekli Kayıyor
+        const bx = ((t * 130) % (w + 120)) - 60;
+        drawBurak(ctx, bx, h - 52, 0.95, {
+          wheelAngle: t * 9,
+          mood: 'happy'
+        });
+
+        activeRafId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* ============================================================================
+       1. GİRİŞ (ENGAGE) — "Buzda Uçtu, Çimde Durdu!"
+       ============================================================================ */
+    let engageTime = 0;
+    function initEngageStage() {
+      document.getElementById('engage-burak-avatar').innerHTML = getBurakAvatarSVG('surprised', 68);
+      engageTime = 0;
+      runEngageAnim();
+    }
+
+    function replayEngageAnim() {
+      playClick();
+      engageTime = 0;
+      stopActiveAnimation();
+      runEngageAnim();
+    }
+
+    function runEngageAnim() {
+      const canvas = document.getElementById('engage-canvas');
+      const particles = [];
+
+      function loop() {
+        const { ctx, w, h } = setupCanvas(canvas);
+        engageTime += 0.016;
+        const groundY = h - 58;
+        const midX = w * 0.52;
+
+        // Gökyüzü
+        const grad = ctx.createLinearGradient(0, 0, 0, groundY);
+        grad.addColorStop(0, '#7DD3FC');
+        grad.addColorStop(1, '#E0F2FE');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, groundY);
+
+        // Sol Yarı: Buz Pisti
+        ctx.fillStyle = '#67E8F9';
+        ctx.fillRect(0, groundY, midX, h - groundY);
+        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+        for (let i = 20; i < midX - 20; i += 55) {
+          ctx.beginPath();
+          ctx.moveTo(i, groundY + 8);
+          ctx.lineTo(i + 25, groundY + 8);
+          ctx.lineTo(i + 15, groundY + 26);
+          ctx.lineTo(i - 10, groundY + 26);
+          ctx.fill();
+        }
+        ctx.font = 'bold 14px Fredoka';
+        ctx.fillStyle = '#0E7490';
+        ctx.fillText('🧊 BUZ PİSTİ', 18, groundY + 42);
+
+        // Sağ Yarı: Çim / Kum Pisti
+        ctx.fillStyle = '#22C55E';
+        ctx.fillRect(midX, groundY, w - midX, h - groundY);
+        ctx.fillStyle = '#15803D';
+        for (let gx = midX + 6; gx < w; gx += 12) {
+          ctx.beginPath();
+          ctx.moveTo(gx, groundY);
+          ctx.lineTo(gx + 4, groundY - 9);
+          ctx.lineTo(gx + 8, groundY);
+          ctx.fill();
+        }
+        ctx.font = 'bold 14px Fredoka';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('🌿 ÇİM ZEMİN', midX + 18, groundY + 42);
+
+        // Ayırıcı Çizgi
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(midX, groundY - 25);
+        ctx.lineTo(midX, h);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Burak Hareket Fiziği (0-0.6s itme, 0.6-2.2s buzda hızlı, 2.2-3.1s çimde ani duruş)
+        let bx = 55;
+        let mood = 'happy';
+        let pushing = false;
+        let wheelAngle = engageTime * 12;
+
+        if (engageTime < 0.55) {
+          pushing = true;
+          bx = 55 + engageTime * 45;
+          // "Aynı Güç!" patlama etiketi
+          ctx.fillStyle = '#F97316';
+          ctx.beginPath();
+          ctx.roundRect(bx - 42, groundY - 118, 92, 26, 10);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 13px Fredoka';
+          ctx.fillText('Aynı Güç! 💪', bx - 33, groundY - 101);
+        } else if (engageTime < 2.0) {
+          const p = (engageTime - 0.55) / 1.45;
+          bx = 80 + p * (midX - 75);
+          // Hız çizgileri
+          ctx.strokeStyle = 'rgba(14, 165, 233, 0.5)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(bx - 45, groundY - 40); ctx.lineTo(bx - 75, groundY - 40);
+          ctx.moveTo(bx - 40, groundY - 60); ctx.lineTo(bx - 65, groundY - 60);
+          ctx.stroke();
+        } else if (engageTime < 3.0) {
+          const p = (engageTime - 2.0) / 1.0;
+          const easeOut = 1 - Math.pow(1 - p, 3);
+          bx = midX + 5 + easeOut * Math.min(115, (w - midX) * 0.42);
+          mood = 'surprised';
+          wheelAngle = 24 + easeOut * 6;
+          if (Math.random() < 0.45 && p < 0.7) {
+            particles.push({
+              x: bx - 10,
+              y: groundY - 4,
+              vx: -Math.random() * 2.5 - 0.5,
+              vy: -Math.random() * 2.5 - 1,
+              life: 1,
+              color: Math.random() > 0.5 ? '#16A34A' : '#A16207'
+            });
+          }
+        } else {
+          bx = midX + 5 + Math.min(115, (w - midX) * 0.42);
+          mood = 'surprised';
+          wheelAngle = 30;
+        }
+
+        // Çim/Toz Parçacıkları
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vy += 0.12;
+          pt.life -= 0.035;
+          if (pt.life <= 0) {
+            particles.splice(i, 1);
+          } else {
+            ctx.globalAlpha = pt.life;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        drawBurak(ctx, bx, groundY, 0.92, { wheelAngle, mood, pushing });
+        activeRafId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function selectEngagePrediction(choice, btnEl) {
+      playClick();
+      state.engagePrediction = choice;
+      document.querySelectorAll('.engage-card').forEach(c => {
+        c.classList.remove('border-orange-500', 'bg-orange-50', 'ring-4', 'ring-orange-200');
+      });
+      btnEl.classList.add('border-orange-500', 'bg-orange-50', 'ring-4', 'ring-orange-200');
+
+      document.getElementById('engage-burak-avatar').innerHTML = getBurakAvatarSVG('happy', 68);
+      document.getElementById('engage-speech-text').textContent =
+        '"Harika bir tahmin! Bakalım gerçekten öyle mi? Hadi Test Pisti\'ne gidip bizzat deneyerek keşfedelim!"';
+
+      if (state.maxUnlockedStage < 2) state.maxUnlockedStage = 2;
+      updateNavUI();
+      document.getElementById('engage-next-wrap').classList.remove('hidden');
+    }
+
+    /* ============================================================================
+       2. KEŞFETME (EXPLORE) — "Test Pisti Laboratuvarı"
+       ============================================================================ */
+    const SURFACES = {
+      buz: { name: 'Buz', maxDist: 28.0, color: '#67E8F9', border: '#06B6D4', friction: 0.14 },
+      asfalt: { name: 'Asfalt', maxDist: 18.0, color: '#64748B', border: '#334155', friction: 0.23 },
+      cim: { name: 'Halı / Çim', maxDist: 9.0, color: '#22C55E', border: '#15803D', friction: 0.45 },
+      kum: { name: 'Kum', maxDist: 4.0, color: '#FBBF24', border: '#D97706', friction: 0.95 }
+    };
+
+    let exploreSim = {
+      dist: 0,
+      speed: 0,
+      wheelAngle: 0,
+      particles: []
+    };
+
+    function initExploreStage() {
+      document.getElementById('explore-burak-avatar').innerHTML = getBurakAvatarSVG('cheering', 64);
+      updateExploreTestedUI();
+      drawExploreLoop();
+    }
+
+    function selectExploreSurface(surfKey) {
+      if (state.explore.running) return;
+      playClick();
+      state.explore.selectedSurface = surfKey;
+      exploreSim.dist = 0;
+      exploreSim.speed = 0;
+      document.getElementById('explore-speed-val').textContent = '0';
+      document.getElementById('explore-dist-val').textContent = '0.0';
+
+      document.querySelectorAll('.surface-btn').forEach(b => {
+        b.classList.remove('border-sky-400', 'bg-sky-50', 'ring-2', 'ring-sky-300');
+      });
+      const activeBtn = document.getElementById(`surf-btn-${surfKey}`);
+      activeBtn.classList.add('border-sky-400', 'bg-sky-50', 'ring-2', 'ring-sky-300');
+    }
+
+    function resetExploreTrack() {
+      playClick();
+      state.explore.running = false;
+      exploreSim.dist = 0;
+      exploreSim.speed = 0;
+      document.getElementById('explore-speed-val').textContent = '0';
+      document.getElementById('explore-dist-val').textContent = '0.0';
+      document.getElementById('explore-launch-btn').disabled = false;
+    }
+
+    function launchExploreRun() {
+      if (state.explore.running) return;
+      const surfKey = state.explore.selectedSurface;
+      const surf = SURFACES[surfKey];
+      state.explore.running = true;
+      document.getElementById('explore-launch-btn').disabled = true;
+
+      exploreSim.dist = 0;
+      exploreSim.speed = 28; // Sabit başlangıç hızı (km/sa)
+      exploreSim.particles = [];
+      playSurfaceRollSound(surfKey);
+
+      const targetDist = surf.maxDist;
+      const startTime = performance.now();
+      const duration = surfKey === 'buz' ? 2400 : surfKey === 'asfalt' ? 1850 : surfKey === 'cim' ? 1250 : 850;
+
+      function step(now) {
+        if (!state.explore.running) return;
+        const p = Math.min(1, (now - startTime) / duration);
+        const easeOut = 1 - Math.pow(1 - p, 2.2);
+        exploreSim.dist = targetDist * easeOut;
+        exploreSim.speed = Math.max(0, Math.round(28 * (1 - p)));
+        exploreSim.wheelAngle += (1 - p) * 0.45;
+
+        document.getElementById('explore-speed-val').textContent = exploreSim.speed;
+        document.getElementById('explore-dist-val').textContent = exploreSim.dist.toFixed(1);
+
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          state.explore.running = false;
+          document.getElementById('explore-launch-btn').disabled = false;
+          state.explore.tested[surfKey] = true;
+          state.explore.distances[surfKey] = targetDist;
+          playCorrect();
+          updateExploreTestedUI();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function updateExploreTestedUI() {
+      let count = 0;
+      ['buz', 'asfalt', 'cim', 'kum'].forEach(k => {
+        if (state.explore.tested[k]) {
+          count++;
+          document.getElementById(`surf-check-${k}`).classList.remove('hidden');
+          const d = state.explore.distances[k];
+          const bar = document.getElementById(`bar-${k}`);
+          bar.style.width = `${Math.round((d / 30) * 100)}%`;
+          bar.textContent = `${d.toFixed(0)} m`;
+        }
+      });
+      document.getElementById('explore-tested-counter').textContent = `Denenen Yüzey: ${count}/4`;
+
+      if (count === 4) {
+        unlockBadge('explore', '🔬', 'Pist Kaşifi');
+        if (state.maxUnlockedStage < 3) state.maxUnlockedStage = 3;
+        updateNavUI();
+        document.getElementById('explore-complete-box').classList.remove('hidden');
+      }
+    }
+
+    function drawExploreLoop() {
+      const canvas = document.getElementById('explore-canvas');
+
+      function loop() {
+        const { ctx, w, h } = setupCanvas(canvas);
+        const groundY = h - 62;
+        const surfKey = state.explore.selectedSurface;
+        const surf = SURFACES[surfKey];
+
+        // Gökyüzü
+        const grad = ctx.createLinearGradient(0, 0, 0, groundY);
+        grad.addColorStop(0, '#7DD3FC');
+        grad.addColorStop(1, '#F0F9FF');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, groundY);
+
+        // Zemin
+        ctx.fillStyle = surf.color;
+        ctx.fillRect(0, groundY, w, h - groundY);
+        ctx.fillStyle = surf.border;
+        ctx.fillRect(0, groundY, w, 4);
+
+        // Yüzeye özel doku
+        if (surfKey === 'buz') {
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          for (let i = 20; i < w; i += 70) {
+            ctx.fillRect(i, groundY + 10, 32, 6);
+          }
+        } else if (surfKey === 'asfalt') {
+          ctx.fillStyle = '#FACC15';
+          for (let i = 20; i < w; i += 60) {
+            ctx.fillRect(i, groundY + 18, 28, 4);
+          }
+        } else if (surfKey === 'cim') {
+          ctx.fillStyle = '#15803D';
+          for (let i = 8; i < w; i += 14) {
+            ctx.beginPath();
+            ctx.moveTo(i, groundY);
+            ctx.lineTo(i + 4, groundY - 8);
+            ctx.lineTo(i + 8, groundY);
+            ctx.fill();
+          }
+        } else if (surfKey === 'kum') {
+          ctx.fillStyle = '#B45309';
+          for (let i = 10; i < w; i += 18) {
+            ctx.beginPath();
+            ctx.arc(i, groundY + 14 + (i % 7), 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Mesafe Cetveli (0m - 30m)
+        const startX = 52;
+        const endX = w - 45;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 11px Nunito';
+        for (let m = 0; m <= 30; m += 5) {
+          const rx = startX + (m / 30) * (endX - startX);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+          ctx.fillRect(rx, groundY + 28, 2, 10);
+          ctx.fillStyle = surfKey === 'buz' || surfKey === 'kum' ? '#0F172A' : '#FFFFFF';
+          ctx.fillText(`${m}m`, rx - 8, groundY + 52);
+        }
+
+        // Burak konumu
+        const bx = startX + (exploreSim.dist / 30) * (endX - startX);
+        drawBurak(ctx, bx, groundY, 0.88, {
+          wheelAngle: exploreSim.wheelAngle,
+          mood: state.explore.running ? 'excited' : 'happy'
+        });
+
+        activeRafId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* ============================================================================
+       3. AÇIKLAMA (EXPLAIN) — "Mikroskop Altında Pist!"
+       ============================================================================ */
+    function initExplainStage() {
+      drawExplainLoop();
+    }
+
+    function setExplainSurface(surfKey) {
+      playClick();
+      state.explain.surface = surfKey;
+      state.explain.inspectedSurfaces.add(surfKey);
+
+      document.querySelectorAll('.exp-tab').forEach(b => {
+        b.classList.remove('bg-cyan-500', 'bg-slate-600', 'bg-emerald-500', 'bg-amber-500', 'text-white', 'shadow');
+        b.classList.add('bg-slate-100', 'text-slate-700', 'border-2', 'border-slate-200');
+      });
+      const colorMap = { buz: 'bg-cyan-500', asfalt: 'bg-slate-600', cim: 'bg-emerald-500', kum: 'bg-amber-500' };
+      const active = document.getElementById(`exp-tab-${surfKey}`);
+      active.classList.remove('bg-slate-100', 'text-slate-700', 'border-2', 'border-slate-200');
+      active.classList.add(colorMap[surfKey], 'text-white', 'shadow');
+
+      checkExplainUnlock();
+    }
+
+    function onZoomChange(val) {
+      state.explain.zoom = Number(val);
+      document.getElementById('zoom-label').textContent = `${val}x`;
+      if (state.explain.zoom >= 50) {
+        state.explain.zoomedHigh = true;
+        checkExplainUnlock();
+      }
+    }
+
+    function checkExplainUnlock() {
+      if (state.explain.inspectedSurfaces.size >= 2 || state.explain.zoomedHigh) {
+        unlockBadge('explain', '🔍', 'Bilim Dedektifi');
+        if (state.maxUnlockedStage < 4) state.maxUnlockedStage = 4;
+        updateNavUI();
+        document.getElementById('explain-next-wrap').classList.remove('hidden');
+      }
+    }
+
+    function drawArrow(ctx, fromX, fromY, toX, toY, color, label) {
+      const headLen = 14;
+      const angle = Math.atan2(toY - fromY, toX - fromX);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI / 6), toY - headLen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI / 6), toY - headLen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.font = 'bold 13px Fredoka';
+      const tx = (fromX + toX) / 2;
+      ctx.textAlign = 'center';
+      ctx.fillText(label, tx, fromY - 12);
+      ctx.restore();
+    }
+
+    function drawExplainLoop() {
+      const canvas = document.getElementById('explain-canvas');
+      let t = 0;
+
+      function loop() {
+        const { ctx, w, h } = setupCanvas(canvas);
+        t += 0.03;
+        const surfKey = state.explain.surface;
+        const surf = SURFACES[surfKey];
+        const zoom = state.explain.zoom;
+        const groundY = h - 55;
+
+        // Arka plan
+        ctx.fillStyle = '#E0F2FE';
+        ctx.fillRect(0, 0, w, groundY);
+        ctx.fillStyle = surf.color;
+        ctx.fillRect(0, groundY, w, h - groundY);
+
+        // Sol Bölüm: Burak & Kuvvet Okları
+        const burakX = Math.min(w * 0.3, 210);
+        drawBurak(ctx, burakX, groundY, 0.95, { wheelAngle: t * 3, mood: 'happy' });
+
+        // Hareket Yönü Oku (Yeşil, sabit uzunluk)
+        drawArrow(ctx, burakX + 42, groundY - 58, burakX + 125, groundY - 58, '#16A34A', 'Hareket Yönü →');
+
+        // Sürtünme Kuvveti Oku (Kırmızı, yüzeye göre büyür!)
+        const frictionLen = surfKey === 'buz' ? 35 : surfKey === 'asfalt' ? 62 : surfKey === 'cim' ? 92 : 122;
+        drawArrow(ctx, burakX - 35, groundY - 20, burakX - 35 - frictionLen, groundY - 20, '#EF4444', '← Sürtünme');
+
+        // Sağ Bölüm: Mikroskop Merceği (Zoom Circle)
+        const lensR = Math.min(98, h * 0.37);
+        const lensX = w - lensR - 28;
+        const lensY = h * 0.48;
+
+        // Mercek Bağlantı Çizgisi
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(burakX + 18, groundY - 4);
+        ctx.lineTo(lensX - lensR * 0.7, lensY + lensR * 0.4);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Mercek İçeriği (Clip)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Tekerlek alt yüzeyi (Üstte - LİLA TEKERLEK!)
+        const zoomFactor = 0.4 + (zoom / 100) * 1.3;
+        ctx.fillStyle = '#C084FC';
+        ctx.strokeStyle = '#6B21A8';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(lensX, lensY - lensR * 0.85, lensR * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Mikroskopik Yüzey Pürüzleri
+        const amp = (surfKey === 'buz' ? 2.5 : surfKey === 'asfalt' ? 9 : surfKey === 'cim' ? 18 : 28) * zoomFactor;
+        const freq = surfKey === 'buz' ? 0.04 : surfKey === 'asfalt' ? 0.14 : surfKey === 'cim' ? 0.18 : 0.24;
+
+        ctx.fillStyle = surf.color;
+        ctx.beginPath();
+        ctx.moveTo(lensX - lensR, lensY + lensR);
+        for (let x = -lensR; x <= lensR; x += 4) {
+          const wave = Math.sin((x + t * 28) * freq) * amp + Math.cos((x + t * 28) * freq * 1.7) * (amp * 0.4);
+          ctx.lineTo(lensX + x, lensY + 18 + wave);
+        }
+        ctx.lineTo(lensX + lensR, lensY + lensR);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sürtünme Kıvılcımları / Isı Noktaları (Pürüz arttıkça çoğalır)
+        const sparkCount = surfKey === 'buz' ? 1 : surfKey === 'asfalt' ? 3 : surfKey === 'cim' ? 6 : 11;
+        for (let s = 0; s < sparkCount; s++) {
+          const sx = lensX - 35 + ((s * 17 + t * 40) % 70);
+          const sy = lensY + 8 + Math.sin(t * 8 + s) * 8;
+          ctx.fillStyle = s % 2 === 0 ? '#F97316' : '#FDE047';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        // Mercek Çerçevesi
+        ctx.strokeStyle = '#0EA5E9';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Mercek Etiketi
+        ctx.fillStyle = '#0EA5E9';
+        ctx.beginPath();
+        ctx.roundRect(lensX - 58, lensY + lensR - 14, 116, 24, 10);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 12px Fredoka';
+        ctx.textAlign = 'center';
+        ctx.fillText(`🔬 Mikroskop ${zoom}x`, lensX, lensY + lensR + 2);
+
+        activeRafId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* ============================================================================
+       4. DERİNLEŞTİRME (ELABORATE) — "Pist Tamircisi & Ortam Uzmanı" (5 Görev)
+       ============================================================================ */
+    const ELABORATE_CHALLENGES = [
+      {
+        title: '1. Gıcırdayan Kaykay Tekerleği',
+        env: 'Katı Yüzey',
+        prompt: 'Kaykayın tekerleği sıkıştı ve dönmüyor! Sence ne yapmalıyız?',
+        hint: 'İpucu: Tekerleğin rahat dönmesi için sürtünmeyi AZALTAN bir şey seçmelisin!',
+        successText: 'Harika! Yağ sürerek sürtünmeyi azalttık, tekerlek yağ gibi dönüyor!',
+        choices: [
+          { icon: '🛢️', label: 'Yağ Sür', sub: 'Sürtünmeyi Azalt', correct: true },
+          { icon: '🏖️', label: 'Kum Dök', sub: 'Sürtünmeyi Artır', correct: false }
+        ]
+      },
+      {
+        title: '2. Kaykaydan Kayan Ayakkabı',
+        env: 'Katı Yüzey',
+        prompt: 'Burak\'ın ayakkabısı kaykayın üzerinden kayıyor! Nasıl önleriz?',
+        hint: 'İpucu: Ayakkabının kaymaması için yüzeyi pürüzlü yapıp sürtünmeyi ARTIRMALIYIZ!',
+        successText: 'Süper! Zımpara bant yüzeyi pürüzlü yaptı ve sürtünmeyi artırdı!',
+        choices: [
+          { icon: '🧼', label: 'Sabun Sür', sub: 'Sürtünmeyi Azalt', correct: false },
+          { icon: '🩹', label: 'Zımpara Bant Yapıştır', sub: 'Sürtünmeyi Artır', correct: true }
+        ]
+      },
+      {
+        title: '3. Karlı Yolda Patinaj Yapan Araba',
+        env: 'Buzlu / Karlı Yol',
+        prompt: 'Araba buzlu yolda kayıyor ve ilerleyemiyor! Ne yapmalıyız?',
+        hint: 'İpucu: Buzda kaymamak için tekerlek ile yol arasındaki sürtünmeyi ARTIRMALIYIZ!',
+        successText: 'Bravo! Zincir takarak sürtünmeyi artırdık, araba güvenle ilerliyor!',
+        choices: [
+          { icon: '⛓️', label: 'Zincir Tak', sub: 'Sürtünmeyi Artır', correct: true },
+          { icon: '🛢️', label: 'Lastikleri Yağla', sub: 'Sürtünmeyi Azalt', correct: false }
+        ]
+      },
+      {
+        title: '4. Kuru Su Kaydırağında Takılan Çocuk',
+        env: 'Su Ortamı',
+        prompt: 'Kaydırak kuru olduğu için çocuk ortada takılı kaldı! Ne yapalım?',
+        hint: 'İpucu: Rahat kayabilmek için sürtünmeyi AZALTAN bir çözüm seç!',
+        successText: 'Müthiş! Su akıtarak sürtünmeyi azalttık, kaydırak çok eğlenceli oldu!',
+        choices: [
+          { icon: '🧶', label: 'Halı Ser', sub: 'Sürtünmeyi Artır', correct: false },
+          { icon: '💧', label: 'Su Akıt', sub: 'Sürtünmeyi Azalt', correct: true }
+        ]
+      },
+      {
+        title: '5. Paraşütle Hızla Düşen Sporcu',
+        env: 'Hava Ortamı (Hava Direnci)',
+        prompt: 'Sporcu çok hızlı düşüyor! Yavaşça inmesi için ne yapmalı?',
+        hint: 'İpucu: Havada yavaşlamak için hava sürtünmesini (hava direncini) ARTIRMALIYIZ!',
+        successText: 'Harikasın! Geniş paraşüt hava direncini artırdı ve güvenli iniş sağladı!',
+        choices: [
+          { icon: '🪂', label: 'Geniş Paraşüt Aç', sub: 'Hava Sürtünmesini Artır', correct: true },
+          { icon: '🎒', label: 'Paraşütü Kapat', sub: 'Hava Sürtünmesini Azalt', correct: false }
+        ]
+      }
+    ];
+
+    function initElaborateStage() {
+      renderElaborateChallenge();
+      drawElaborateLoop();
+    }
+
+    function renderElaborateChallenge() {
+      const idx = state.elaborate.currentIndex;
+      const ch = ELABORATE_CHALLENGES[idx];
+      const isSolved = state.elaborate.solved[idx];
+
+      // Noktalar
+      const dotsEl = document.getElementById('elab-dots');
+      dotsEl.innerHTML = ELABORATE_CHALLENGES.map((_, i) => {
+        const cls = state.elaborate.solved[i]
+          ? 'bg-emerald-500 text-white'
+          : i === idx
+          ? 'bg-orange-500 text-white scale-110'
+          : 'bg-slate-200 text-slate-500';
+        return `<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition ${cls}">${i + 1}</div>`;
+      }).join('');
+
+      document.getElementById('elab-title').textContent = ch.title;
+      document.getElementById('elab-env-badge').textContent = ch.env;
+      document.getElementById('elab-burak-avatar').innerHTML = getBurakAvatarSVG(isSolved ? 'cheering' : 'happy', 54);
+      document.getElementById('elab-feedback-text').textContent = isSolved ? ch.successText : ch.prompt;
+
+      const choicesEl = document.getElementById('elab-choices');
+      choicesEl.innerHTML = ch.choices.map((c, ci) => `
+        <button onclick="handleElaborateChoice(${ci})" ${isSolved ? 'disabled' : ''} class="btn-game park-card p-5 flex items-center gap-4 text-left hover:border-orange-400 transition ${isSolved && c.correct ? 'border-emerald-400 bg-emerald-50 ring-2 ring-emerald-300' : ''}">
+          <div class="w-16 h-16 rounded-2xl bg-sky-100 flex items-center justify-center text-4xl shrink-0">${c.icon}</div>
+          <div>
+            <div class="font-display text-xl font-bold text-sky-950">${c.label}</div>
+            <div class="text-xs font-extrabold text-sky-600">${c.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      const nextWrap = document.getElementById('elab-next-wrap');
+      const nextBtn = document.getElementById('elab-next-btn');
+      if (isSolved) {
+        nextWrap.classList.remove('hidden');
+        nextBtn.innerHTML = idx < 4 ? '<span>Sonraki Görev</span> <span>→</span>' : '<span>Şampiyonluk Turuna Geç</span> <span>🏆</span>';
+      } else {
+        nextWrap.classList.add('hidden');
+      }
+    }
+
+    function handleElaborateChoice(choiceIdx) {
+      const idx = state.elaborate.currentIndex;
+      const ch = ELABORATE_CHALLENGES[idx];
+      const chosen = ch.choices[choiceIdx];
+
+      if (chosen.correct) {
+        playCorrect();
+        state.elaborate.solved[idx] = true;
+        if (state.elaborate.solved.every(Boolean)) {
+          unlockBadge('elaborate', '🛠️', 'Usta Tamirci');
+          if (state.maxUnlockedStage < 5) state.maxUnlockedStage = 5;
+          updateNavUI();
+        }
+        renderElaborateChallenge();
+      } else {
+        playWrong();
+        document.getElementById('elab-burak-avatar').innerHTML = getBurakAvatarSVG('surprised', 54);
+        document.getElementById('elab-feedback-text').textContent = ch.hint;
+      }
+    }
+
+    function nextElaborateChallenge() {
+      playClick();
+      if (state.elaborate.currentIndex < 4) {
+        state.elaborate.currentIndex++;
+        renderElaborateChallenge();
+      } else {
+        goToStage(5);
+      }
+    }
+
+    function drawElaborateLoop() {
+      const canvas = document.getElementById('elaborate-canvas');
+      let t = 0;
+
+      function loop() {
+        const { ctx, w, h } = setupCanvas(canvas);
+        t += 0.035;
+        const idx = state.elaborate.currentIndex;
+        const solved = state.elaborate.solved[idx];
+
+        ctx.fillStyle = '#E0F2FE';
+        ctx.fillRect(0, 0, w, h);
+
+        if (idx === 0) {
+          // 1. Gıcırdayan Lila Kaykay Tekerleği (Yakın Çekim + Yağ Damlaları)
+          const cx = w / 2, cy = h / 2 - 4;
+          // Metalik truck aksı
+          ctx.fillStyle = '#94A3B8';
+          ctx.strokeStyle = '#2C1E1A';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(cx - 88, cy - 10, 176, 20, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          const rot = solved ? t * 6.5 : Math.sin(t * 15) * 0.08;
+          ctx.rotate(rot);
+          // Lila dış tekerlek
+          ctx.fillStyle = '#C084FC';
+          ctx.strokeStyle = '#6B21A8';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.arc(0, 0, 56, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // İç jant çizgileri
+          ctx.strokeStyle = '#9333EA';
+          ctx.lineWidth = 4;
+          for (let a = 0; a < 4; a++) {
+            ctx.beginPath();
+            ctx.moveTo(-42, 0); ctx.lineTo(42, 0);
+            ctx.stroke();
+            ctx.rotate(Math.PI / 4);
+          }
+          // Lila iç göbek
+          ctx.fillStyle = '#E9D5FF';
+          ctx.strokeStyle = '#6B21A8';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 20, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Çözülünce altın yağ damlaları & parıltı
+          if (solved) {
+            for (let d = 0; d < 3; d++) {
+              const dy = ((t * 45 + d * 28) % 60);
+              ctx.fillStyle = '#F59E0B';
+              ctx.beginPath();
+              ctx.arc(cx - 18 + d * 18, cy - 82 + dy, 5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.font = 'bold 17px Fredoka';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = solved ? '#15803D' : '#DC2626';
+          ctx.fillText(solved ? '✨ Yağlandı! Pürüzsüz Dönüyor! ✨' : 'Sürtünme Çok Fazla! Tekerlek Sıkıştı!', cx, h - 18);
+        } else if (idx === 1) {
+          // 2. Kaykaydan Kayan Ayakkabı (Tam Boy Burak + Lila Tekerlekli Kaykay)
+          const groundY = h - 55;
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(0, groundY, w, 55);
+          const bx = w / 2;
+          const slipX = solved ? 0 : Math.sin(t * 6) * 26;
+          drawBurak(ctx, bx + slipX, groundY, 0.96, {
+            mood: solved ? 'cheering' : 'surprised',
+            tilt: solved ? 0 : Math.sin(t * 6) * 0.2
+          });
+          if (solved) {
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(bx - 32, groundY - 17, 64, 4.5);
+          }
+        } else if (idx === 2) {
+          // 3. Karlı Yolda Araba (2D Çizim + Zincir Animasyonu)
+          const groundY = h - 50;
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillRect(0, groundY, w, 50);
+          ctx.fillStyle = '#93C5FD';
+          ctx.fillRect(0, groundY, w, 6);
+          const carX = solved ? ((t * 90) % (w + 120)) - 60 : w / 2 - 45 + Math.sin(t * 16) * 3;
+          ctx.fillStyle = '#EF4444';
+          ctx.strokeStyle = '#2C1E1A';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(carX, groundY - 52, 104, 34, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#BAE6FD';
+          ctx.fillRect(carX + 58, groundY - 46, 32, 16);
+          [carX + 24, carX + 80].forEach(wx => {
+            ctx.fillStyle = '#1E293B';
+            ctx.beginPath();
+            ctx.arc(wx, groundY - 14, 14, 0, Math.PI * 2);
+            ctx.fill();
+            if (solved) {
+              ctx.strokeStyle = '#FACC15';
+              ctx.lineWidth = 3.5;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.arc(wx, groundY - 14, 15.5, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          });
+        } else if (idx === 3) {
+          // 4. GERÇEK 2D SU KAYDIRAĞI + TAM BOY BURAK (EMOJİSİZ!)
+          const poolY = h - 46;
+          // Gökyüzü ve uzak çimen
+          ctx.fillStyle = '#BAE6FD';
+          ctx.fillRect(0, 0, w, poolY);
+          ctx.fillStyle = '#86EFAC';
+          ctx.fillRect(0, poolY - 10, w, 16);
+
+          // Havuz (Sağ alt)
+          ctx.fillStyle = '#0284C7';
+          ctx.fillRect(0, poolY, w, h - poolY);
+          ctx.fillStyle = '#38BDF8';
+          ctx.fillRect(0, poolY, w, 10);
+
+          // Kaydırak Destek Direkleri ve Merdiven (Sol)
+          const topX = Math.max(85, w * 0.16);
+          const topY = 54;
+          const endX = w - Math.max(85, w * 0.18);
+          const endY = poolY - 8;
+
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 6;
+          // Sol merdiven direkleri
+          ctx.beginPath();
+          ctx.moveTo(topX - 24, poolY); ctx.lineTo(topX - 10, topY);
+          ctx.moveTo(topX - 4, poolY); ctx.lineTo(topX + 8, topY);
+          // Orta destek direği
+          ctx.moveTo((topX + endX) * 0.48, poolY); ctx.lineTo((topX + endX) * 0.48, (topY + endY) * 0.56);
+          ctx.stroke();
+          // Merdiven basamakları
+          ctx.strokeStyle = '#FACC15';
+          ctx.lineWidth = 4;
+          for (let sy = topY + 22; sy < poolY - 10; sy += 22) {
+            ctx.beginPath();
+            ctx.moveTo(topX - 20, sy);
+            ctx.lineTo(topX + 2, sy);
+            ctx.stroke();
+          }
+
+          // Renkli Fiberglas Kaydırak Oluk Gövdesi (Sarı dış kenar + Mavi iç oluk)
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#FACC15';
+          ctx.lineWidth = 34;
+          ctx.beginPath();
+          ctx.moveTo(topX, topY);
+          ctx.bezierCurveTo(topX + (endX - topX) * 0.35, topY + 12, topX + (endX - topX) * 0.55, endY - 14, endX, endY);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#0EA5E9';
+          ctx.lineWidth = 22;
+          ctx.beginPath();
+          ctx.moveTo(topX, topY);
+          ctx.bezierCurveTo(topX + (endX - topX) * 0.35, topY + 12, topX + (endX - topX) * 0.55, endY - 14, endX, endY);
+          ctx.stroke();
+
+          // Çözülünce Akan Parlak Su Şeritleri & Havuz Sıçraması
+          if (solved) {
+            ctx.strokeStyle = '#E0F2FE';
+            ctx.lineWidth = 10;
+            ctx.setLineDash([16, 12]);
+            ctx.lineDashOffset = -t * 55;
+            ctx.beginPath();
+            ctx.moveTo(topX, topY);
+            ctx.bezierCurveTo(topX + (endX - topX) * 0.35, topY + 12, topX + (endX - topX) * 0.55, endY - 14, endX, endY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Havuzda su sıçraması damlaları
+            for (let s = 0; s < 6; s++) {
+              const spx = endX + 12 + Math.cos(t * 6 + s) * 24;
+              const spy = poolY - Math.abs(Math.sin(t * 7 + s * 1.2)) * 22;
+              ctx.fillStyle = '#E0F2FE';
+              ctx.beginPath();
+              ctx.arc(spx, spy, 4.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Burak'ın Kaydırak Üzerindeki Konumu (Bezier eğrisi boyunca)
+          const prog = solved ? (t * 0.42) % 1 : 0.42;
+          const inv = 1 - prog;
+          const p0x = topX, p0y = topY;
+          const p1x = topX + (endX - topX) * 0.35, p1y = topY + 12;
+          const p2x = topX + (endX - topX) * 0.55, p2y = endY - 14;
+          const p3x = endX, p3y = endY;
+          const bx = inv*inv*inv*p0x + 3*inv*inv*prog*p1x + 3*inv*prog*prog*p2x + prog*prog*prog*p3x;
+          const by = inv*inv*inv*p0y + 3*inv*inv*prog*p1y + 3*inv*prog*prog*p2y + prog*prog*prog*p3y;
+
+          // Sürtünme/takılma çizgileri (kuru iken)
+          if (!solved) {
+            ctx.strokeStyle = '#EF4444';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(bx - 16, by + 6); ctx.lineTo(bx - 26, by + 12);
+            ctx.moveTo(bx - 8, by + 10); ctx.lineTo(bx - 16, by + 18);
+            ctx.stroke();
+          }
+
+          // Tam Boy Oturan Burak
+          drawBurak(ctx, bx, by + 8, 0.72, {
+            noBoard: true,
+            sitting: true,
+            mood: solved ? 'cheering' : 'surprised',
+            tilt: 0.25
+          });
+        } else if (idx === 4) {
+          // 5. GERÇEK 2D PARAŞÜT + TAM BOY BURAK (EMOJİSİZ!)
+          // Gökyüzü degrade
+          const sky = ctx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, '#38BDF8');
+          sky.addColorStop(1, '#E0F2FE');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h);
+
+          // Hareketli bulutlar
+          const drawCloud = (cx, cy) => {
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+            ctx.arc(cx + 20, cy - 6, 22, 0, Math.PI * 2);
+            ctx.arc(cx + 42, cy, 16, 0, Math.PI * 2);
+            ctx.fill();
+          };
+          drawCloud(((t * 22) % (w + 120)) - 60, 48);
+          drawCloud(((t * 15 + w * 0.55) % (w + 120)) - 60, 105);
+
+          // Uzak yeşil tepeler
+          ctx.fillStyle = '#86EFAC';
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          ctx.quadraticCurveTo(w * 0.28, h - 42, w * 0.55, h - 18);
+          ctx.quadraticCurveTo(w * 0.8, h - 46, w, h - 14);
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fill();
+
+          const px = w / 2;
+          const py = solved ? 162 + Math.sin(t * 2.2) * 14 : ((t * 135) % (h + 40)) + 20;
+
+          if (solved) {
+            // Gerçek Renkli Çizgili Paraşüt Kubbesi
+            const canopyY = py - 92;
+            const canopyR = 62;
+            // İpler (gergin)
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            [-54, -26, 26, 54].forEach(ox => {
+              ctx.beginPath();
+              ctx.moveTo(px + ox, canopyY);
+              ctx.lineTo(px + (ox > 0 ? 8 : -8), py - 44);
+              ctx.stroke();
+            });
+            // Kubbe dilimleri
+            const segColors = ['#F97316', '#FACC15', '#38BDF8', '#C084FC'];
+            for (let s = 0; s < 4; s++) {
+              const a1 = Math.PI + (s * Math.PI) / 4;
+              const a2 = Math.PI + ((s + 1) * Math.PI) / 4;
+              ctx.fillStyle = segColors[s];
+              ctx.strokeStyle = '#2C1E1A';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(px, canopyY);
+              ctx.arc(px, canopyY, canopyR, a1, a2);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            }
+            // Yukarı yönlü Hava Direnci Okları
+            ctx.strokeStyle = '#0284C7';
+            ctx.fillStyle = '#0284C7';
+            ctx.lineWidth = 3;
+            [-32, 32].forEach(ax => {
+              const ay = canopyY + 24 - ((t * 18) % 14);
+              ctx.beginPath();
+              ctx.moveTo(px + ax, ay + 16);
+              ctx.lineTo(px + ax, ay);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(px + ax, ay - 4);
+              ctx.lineTo(px + ax - 5, ay + 4);
+              ctx.lineTo(px + ax + 5, ay + 4);
+              ctx.closePath();
+              ctx.fill();
+            });
+          } else {
+            // Hızlı düşüş çizgileri
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.55)';
+            ctx.lineWidth = 3;
+            [-36, 36, -18, 22].forEach((lx, i) => {
+              ctx.beginPath();
+              ctx.moveTo(px + lx, py - 85 - (i * 10));
+              ctx.lineTo(px + lx, py - 118 - (i * 10));
+              ctx.stroke();
+            });
+          }
+
+          // Tam Boy Burak (Paraşüt kemerli)
+          drawBurak(ctx, px, py, 0.78, {
+            noBoard: true,
+            harness: true,
+            mood: solved ? 'cheering' : 'surprised'
+          });
+        }
+
+        activeRafId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* ============================================================================
+       5. DEĞERLENDİRME (EVALUATE) — "Şampiyonluk Turu"
+       ============================================================================ */
+    const EVAL_QUESTIONS = [
+      {
+        type: 'choice',
+        question: 'Aynı güçle itilen Burak hangi pistte EN UZAĞA gider?',
+        visual: `
+          <div class="grid grid-cols-3 gap-4 w-full max-w-md text-center">
+            <div class="bg-cyan-100 border-2 border-cyan-400 rounded-2xl p-3"><div class="text-4xl">🧊</div><div class="font-extrabold text-cyan-900 text-sm mt-1">Buz</div></div>
+            <div class="bg-emerald-100 border-2 border-emerald-400 rounded-2xl p-3"><div class="text-4xl">🌿</div><div class="font-extrabold text-emerald-900 text-sm mt-1">Halı / Çim</div></div>
+            <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-3"><div class="text-4xl">🏖️</div><div class="font-extrabold text-amber-900 text-sm mt-1">Kum</div></div>
+          </div>`,
+        options: [
+          { text: '🧊 Buz Pisti', correct: true },
+          { text: '🌿 Halı / Çim', correct: false },
+          { text: '🏖️ Kum Pisti', correct: false }
+        ]
+      },
+      {
+        type: 'choice',
+        question: 'Kaykay SAĞA (→) giderken sürtünme kuvveti hangi yöndedir?',
+        visual: `
+          <div class="flex items-center gap-4 bg-white px-6 py-4 rounded-2xl border-2 border-sky-200 shadow-sm">
+            <svg width="88" height="44" viewBox="0 0 64 32" fill="none">
+              <rect x="6" y="10" width="52" height="7" rx="3.5" fill="#D9A066" stroke="#2C1E1A" stroke-width="2.5"/>
+              <rect x="8" y="9" width="48" height="3.5" rx="1.5" fill="#334155"/>
+              <rect x="16" y="17" width="6" height="4" fill="#94A3B8" stroke="#2C1E1A" stroke-width="1.5"/>
+              <rect x="42" y="17" width="6" height="4" fill="#94A3B8" stroke="#2C1E1A" stroke-width="1.5"/>
+              <circle cx="19" cy="24" r="5.5" fill="#C084FC" stroke="#6B21A8" stroke-width="2"/>
+              <circle cx="19" cy="24" r="2.2" fill="#E9D5FF"/>
+              <circle cx="45" cy="24" r="5.5" fill="#C084FC" stroke="#6B21A8" stroke-width="2"/>
+              <circle cx="45" cy="24" r="2.2" fill="#E9D5FF"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-emerald-600 font-display font-bold text-xl">Hareket Yönü →→→</div>
+              <div class="text-sm font-extrabold text-slate-500">Sürtünme kuvveti hangi tarafa çeker?</div>
+            </div>
+          </div>`,
+        options: [
+          { text: '← Sola (Zıt Yön)', correct: true },
+          { text: '→ Sağa (Aynı Yön)', correct: false },
+          { text: '↑ Yukarı', correct: false }
+        ]
+      },
+      {
+        type: 'choice',
+        question: 'Mikroskopta böyle girintili çıkıntılı görünen bir yüzeyde sürtünme nasıldır?',
+        visual: `
+          <svg width="240" height="110" viewBox="0 0 240 110" class="rounded-2xl bg-slate-900 border-4 border-sky-400">
+            <path d="M0 110 L0 65 L20 25 L40 70 L65 20 L90 75 L115 22 L140 70 L165 18 L190 72 L215 24 L240 65 L240 110 Z" fill="#F59E0B"/>
+            <text x="120" y="98" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">🔬 Çok Pürüzlü Yüzey</text>
+          </svg>`,
+        options: [
+          { text: 'Çok Fazladır', correct: true },
+          { text: 'Çok Azdır', correct: false },
+          { text: 'Hiç Yoktur', correct: false }
+        ]
+      },
+      {
+        type: 'choice',
+        question: 'Kışlık botların tabanı neden derin tırtıklı yapılır?',
+        visual: `
+          <div class="flex items-center gap-4 bg-white px-6 py-4 rounded-2xl border-2 border-sky-200">
+            <span class="text-6xl">🥾</span>
+            <span class="text-4xl">❄️</span>
+          </div>`,
+        options: [
+          { text: 'Kaymamak için sürtünmeyi artırmak', correct: true },
+          { text: 'Daha hızlı kaymak için sürtünmeyi azaltmak', correct: false },
+          { text: 'Botu hafifletmek', correct: false }
+        ]
+      },
+      {
+        type: 'order',
+        question: 'Yüzeyleri sürtünmesi EN AZ olandan EN ÇOK olana doğru tıkla ve sırala!',
+        visual: `<div class="text-sm font-extrabold text-sky-800 bg-white px-4 py-2 rounded-xl border border-sky-200">1. En Az Sürtünme → 2. Orta → 3. En Çok Sürtünme</div>`,
+        items: [
+          { id: 'kum', label: '🏖️ Kum' },
+          { id: 'buz', label: '🧊 Buz' },
+          { id: 'asfalt', label: '🛣️ Asfalt' }
+        ],
+        correctOrder: ['buz', 'asfalt', 'kum']
+      }
+    ];
+
+    function initEvaluateStage() {
+      if (state.evaluate.currentIndex >= EVAL_QUESTIONS.length) {
+        showVictoryScreen();
+      } else {
+        renderEvalQuestion();
+      }
+    }
+
+    function renderEvalQuestion() {
+      const idx = state.evaluate.currentIndex;
+      const q = EVAL_QUESTIONS[idx];
+      state.evaluate.answered = false;
+      state.evaluate.orderSelection = [];
+
+      document.getElementById('eval-q-num').textContent = idx + 1;
+      document.getElementById('eval-star-count').textContent = state.evaluate.stars;
+      document.getElementById('eval-visual-area').innerHTML = q.visual;
+      document.getElementById('eval-question-text').textContent = q.question;
+      document.getElementById('eval-feedback').classList.add('hidden');
+      document.getElementById('eval-next-wrap').classList.add('hidden');
+
+      const optArea = document.getElementById('eval-options-area');
+      if (q.type === 'choice') {
+        optArea.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${q.options.map((opt, oi) => `
+            <button onclick="answerEvalChoice(${oi}, this)" class="eval-opt-btn btn-game park-card p-4 font-display text-lg font-bold text-sky-950 hover:border-orange-400">
+              ${opt.text}
+            </button>
+          `).join('')}
+        </div>`;
+      } else {
+        renderOrderQuestionUI();
+      }
+    }
+
+    function answerEvalChoice(optIdx, btnEl) {
+      if (state.evaluate.answered) return;
+      state.evaluate.answered = true;
+      const q = EVAL_QUESTIONS[state.evaluate.currentIndex];
+      const isCorrect = q.options[optIdx].correct;
+      const fb = document.getElementById('eval-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+      if (isCorrect) {
+        playCorrect();
+        state.evaluate.stars++;
+        document.getElementById('eval-star-count').textContent = state.evaluate.stars;
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.classList.add('bg-emerald-100', 'text-emerald-900');
+        fb.textContent = '🎉 Harika! Doğru cevap, +1 Yıldız kazandın!';
+      } else {
+        playWrong();
+        btnEl.classList.add('bg-rose-100', 'border-rose-500');
+        fb.classList.add('bg-rose-100', 'text-rose-900');
+        const rightText = q.options.find(o => o.correct).text;
+        fb.textContent = `💡 Yaklaştın! Doğru cevap: "${rightText}"`;
+      }
+
+      document.getElementById('eval-next-wrap').classList.remove('hidden');
+    }
+
+    function renderOrderQuestionUI() {
+      const q = EVAL_QUESTIONS[state.evaluate.currentIndex];
+      const sel = state.evaluate.orderSelection;
+      const optArea = document.getElementById('eval-options-area');
+
+      const slotsHtml = [0, 1, 2].map(i => {
+        const item = sel[i] ? q.items.find(x => x.id === sel[i]) : null;
+        return `
+          <div class="p-3 rounded-2xl border-2 border-dashed ${item ? 'border-emerald-400 bg-emerald-50' : 'border-sky-300 bg-sky-50/50'} text-center">
+            <div class="text-xs font-black text-sky-600 mb-1">${i + 1}. SIRA</div>
+            <div class="font-display text-lg font-bold text-sky-950">${item ? item.label : '---'}</div>
+          </div>`;
+      }).join('');
+
+      const cardsHtml = q.items.map(item => {
+        const used = sel.includes(item.id);
+        return `
+          <button onclick="pickOrderItem('${item.id}')" ${used || state.evaluate.answered ? 'disabled' : ''} class="btn-game park-card px-5 py-3 font-display text-lg font-bold text-sky-950 hover:border-orange-400">
+            ${item.label}
+          </button>`;
+      }).join('');
+
+      optArea.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-3">${slotsHtml}</div>
+          <div class="flex flex-wrap justify-center gap-3">${cardsHtml}</div>
+          <div class="flex justify-center gap-3">
+            <button onclick="checkOrderAnswer()" ${sel.length < 3 || state.evaluate.answered ? 'disabled' : ''} class="btn-game btn-green px-6 py-2.5 rounded-xl font-extrabold">Kontrol Et ✓</button>
+            <button onclick="resetOrderSelection()" ${state.evaluate.answered ? 'disabled' : ''} class="btn-game bg-slate-100 border-2 border-slate-300 text-slate-700 px-5 py-2.5 rounded-xl font-extrabold">Sıfırla</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickOrderItem(id) {
+      if (state.evaluate.orderSelection.length < 3 && !state.evaluate.orderSelection.includes(id)) {
+        playClick();
+        state.evaluate.orderSelection.push(id);
+        renderOrderQuestionUI();
+      }
+    }
+
+    function resetOrderSelection() {
+      playClick();
+      state.evaluate.orderSelection = [];
+      renderOrderQuestionUI();
+    }
+
+    function checkOrderAnswer() {
+      if (state.evaluate.answered) return;
+      state.evaluate.answered = true;
+      const q = EVAL_QUESTIONS[state.evaluate.currentIndex];
+      const isCorrect = JSON.stringify(state.evaluate.orderSelection) === JSON.stringify(q.correctOrder);
+      const fb = document.getElementById('eval-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+      if (isCorrect) {
+        playCorrect();
+        state.evaluate.stars++;
+        document.getElementById('eval-star-count').textContent = state.evaluate.stars;
+        fb.classList.add('bg-emerald-100', 'text-emerald-900');
+        fb.textContent = '🎉 Mükemmel sıralama! Buz < Asfalt < Kum (+1 Yıldız)';
+      } else {
+        playWrong();
+        fb.classList.add('bg-rose-100', 'text-rose-900');
+        fb.textContent = '💡 Doğru sıralama: 1. Buz → 2. Asfalt → 3. Kum olmalıydı!';
+      }
+
+      renderOrderQuestionUI();
+      document.getElementById('eval-next-btn').innerHTML = '<span>Kupayı Al!</span> <span>🏆</span>';
+      document.getElementById('eval-next-wrap').classList.remove('hidden');
+    }
+
+    function nextEvalQuestion() {
+      playClick();
+      state.evaluate.currentIndex++;
+      if (state.evaluate.currentIndex < EVAL_QUESTIONS.length) {
+        renderEvalQuestion();
+      } else {
+        showVictoryScreen();
+      }
+    }
+
+    function showVictoryScreen() {
+      document.getElementById('eval-quiz-view').classList.add('hidden');
+      document.getElementById('eval-victory-view').classList.remove('hidden');
+      document.getElementById('victory-student-name').textContent = state.studentName || 'Şampiyon Bilim İnsanı';
+      document.getElementById('victory-score-text').textContent = `${state.evaluate.stars} / 5 Yıldız`;
+      document.getElementById('victory-burak-avatar').innerHTML = getBurakTrophySVG(165);
+
+      unlockBadge('evaluate', '🏆', 'Pist Şampiyonu');
+      playVictoryMelody();
+      startVictoryConfetti();
+    }
+
+    function startVictoryConfetti() {
+      const canvas = document.getElementById('victory-canvas');
+      const colors = ['#F97316', '#38BDF8', '#FACC15', '#22C55E', '#EC4899', '#A855F7'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * 800,
+        y: Math.random() * -400,
+        vy: 1.8 + Math.random() * 2.5,
+        vx: (Math.random() - 0.5) * 1.5,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2
+      }));
+
+      function loop() {
+        const { ctx, w, h } = setupCanvas(canvas);
+        ctx.clearRect(0, 0, w, h);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.06;
+          if (p.y > h + 20) {
+            p.y = -20;
+            p.x = Math.random() * w;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        activeRafId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // -------------------- BAŞLATMA --------------------
+    window.onload = function () {
+      goToStage(0);
+    };
+  </script>
+</body>
+</html>
